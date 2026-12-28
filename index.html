@@ -248,19 +248,92 @@ h2{font-family:var(--serif);font-weight:500;font-size:clamp(30px,4.4vw,50px);let
 @media(max-width:820px){.rules-grid{grid-template-columns:1fr}}
 
 /* ---------- people ---------- */
-.people{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border:1px solid var(--line)}
-.person{background:var(--bg-soft);padding:28px 26px 26px;position:relative;overflow:hidden;transition:background .45s}
-.person::before{content:"";position:absolute;left:0;top:0;bottom:0;width:2px;background:var(--red-bright);transform:scaleY(0);transform-origin:top;transition:transform .5s}
-.person:hover{background:#0e1116}
-.person:hover::before{transform:scaleY(1)}
-.person-no{font-family:var(--mono);font-size:10px;letter-spacing:.28em;color:var(--dim)}
-.person-jp{font-family:var(--serif);font-size:13px;letter-spacing:.22em;color:var(--muted);margin:16px 0 2px}
-.person h3{font-family:var(--serif);font-weight:500;font-size:clamp(22px,2vw,27px);letter-spacing:.12em;margin:0}
-.person-role{display:inline-block;margin:12px 0 16px;font-size:11.5px;letter-spacing:.16em;color:var(--red-bright);border:1px solid rgba(193,18,31,.35);padding:3px 10px;border-radius:2px}
-.person p{margin:0;font-size:14px;color:var(--muted);line-height:1.95}
-.person-cv{margin-top:18px;font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;color:#4e535b}
-@media(max-width:900px){.people{grid-template-columns:repeat(2,1fr)}}
-@media(max-width:620px){.people{grid-template-columns:1fr}}
+.people-teaser{margin:22px 0 0;color:#c8c5bf;font-size:15px;line-height:1.9}
+.people-teaser b{font-family:var(--mono);font-weight:400;font-size:26px;color:#fff;margin-right:4px;vertical-align:-2px}
+.people-cta{margin:22px 0 0}
+.people-cta .btn{padding:13px 26px}
+
+#peopleArchive{scroll-margin-top:74px}
+.people-archive{margin-top:clamp(36px,4.5vw,64px);border-top:1px solid var(--line);
+  background:linear-gradient(180deg,rgba(193,18,31,.05),transparent 30%)}
+.people-archive[hidden]{display:none}
+.people-archive.open{animation:paIn .7s cubic-bezier(.2,.7,.2,1) both}
+@keyframes paIn{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+.pa-bar{display:flex;flex-wrap:wrap;align-items:center;gap:12px;padding:22px 0 0}
+.pa-filters{display:flex;flex-wrap:wrap;gap:8px}
+.fbtn{display:inline-flex;align-items:baseline;gap:7px;padding:7px 13px;border:1px solid rgba(255,255,255,.14);
+  border-radius:999px;font-size:12.5px;letter-spacing:.08em;color:var(--muted);transition:.3s}
+.fbtn em{font-style:normal;font-family:var(--mono);font-size:9.5px;color:var(--dim);letter-spacing:.06em}
+.fbtn:hover{color:#fff;border-color:rgba(255,51,70,.6)}
+.fbtn.is-on{color:#fff;background:rgba(193,18,31,.2);border-color:var(--red-bright);box-shadow:0 0 30px -14px rgba(255,51,70,.9)}
+.fbtn.is-on em{color:#ffb3bb}
+.fcount{margin-left:auto;font-family:var(--mono);font-size:10.5px;letter-spacing:.16em;color:var(--dim);white-space:nowrap}
+.pgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:1px;background:var(--line);
+  border:1px solid var(--line);margin:22px 0 0}
+.pcard{background:var(--bg-soft);padding:24px 24px 20px;position:relative;display:flex;flex-direction:column;transition:background .4s}
+.pcard::before{content:"";position:absolute;left:0;top:0;bottom:0;width:2px;background:var(--red-bright);transform:scaleY(0);transform-origin:top;transition:transform .5s}
+.pcard:hover{background:#0e1116}
+.pcard:hover::before{transform:scaleY(1)}
+.pcard.is-hidden{display:none}
+.pcard.enter{animation:cardIn .5s cubic-bezier(.2,.7,.2,1) both}
+@keyframes cardIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.pc-top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px}
+.pc-no{font-family:var(--mono);font-size:10px;letter-spacing:.24em;color:var(--dim)}
+.tag{font-family:var(--mono);font-size:9.5px;letter-spacing:.2em;padding:3px 9px;border-radius:2px;border:1px solid transparent;white-space:nowrap}
+.tag--alive{color:#9dbdb1;border-color:rgba(120,170,155,.4);background:rgba(110,150,140,.08)}
+.tag--dead{color:#ff6b79;border-color:rgba(255,51,70,.45);background:rgba(193,18,31,.1)}
+.tag--thedead{color:#fff;border-color:#ff3346;background:rgba(193,18,31,.35);box-shadow:0 0 24px -8px rgba(255,51,70,.95)}
+.pc-kana{font-family:var(--serif);font-size:12px;letter-spacing:.24em;color:var(--muted);margin:0 0 2px}
+.pcard h3{font-family:var(--serif);font-weight:500;font-size:clamp(21px,1.8vw,25px);letter-spacing:.12em;margin:0;color:#f4f2ee}
+.pc-role{display:inline-block;margin:11px 0 13px;font-size:11px;letter-spacing:.14em;color:var(--red-bright);
+  border:1px solid rgba(193,18,31,.35);padding:3px 10px;border-radius:2px;align-self:flex-start}
+.pc-short{margin:0;font-size:13.8px;color:var(--muted);line-height:1.95;flex:1}
+.pc-more{margin-top:16px;border-top:1px solid var(--line);padding-top:13px}
+.pc-more summary{list-style:none;cursor:pointer;font-family:var(--mono);font-size:10px;letter-spacing:.24em;color:var(--red-bright);
+  display:flex;align-items:center;gap:8px;user-select:none;transition:color .3s}
+.pc-more summary::-webkit-details-marker{display:none}
+.pc-more summary::before{content:"＋";font-family:var(--sans);font-size:12px}
+.pc-more[open] summary::before{content:"－"}
+.pc-more summary:hover{color:#fff}
+.pc-more dl{margin:13px 0 0;display:grid;grid-template-columns:auto 1fr;gap:8px 16px;font-size:12.8px;line-height:1.9}
+.pc-more dt{font-family:var(--mono);font-size:9.5px;letter-spacing:.18em;color:var(--dim);padding-top:4px;white-space:nowrap}
+.pc-more dd{margin:0;color:#bfbcb6}
+.pa-note{margin:20px 0 0;font-size:12px;color:var(--dim);line-height:1.9}
+@media(max-width:620px){
+  .pa-filters{gap:6px}
+  .fbtn{padding:6px 10px;font-size:12px}
+  .fcount{margin-left:0;width:100%}
+  .pgrid{grid-template-columns:1fr}
+  .pcard{padding:22px 20px 18px}
+}
+
+
+.pa-more{margin:26px 0 0}
+.pa-more a{font-family:var(--serif);font-size:15px;letter-spacing:.1em;color:var(--red-bright);border-bottom:1px solid rgba(255,51,70,.4);padding-bottom:4px;transition:.3s}
+.pa-more a:hover{color:#fff;border-color:#fff}
+.lines-group{padding-top:clamp(30px,4vw,54px);border-top:1px solid var(--line);margin-top:clamp(30px,4vw,54px)}
+.lg-h{font-family:var(--serif);font-weight:500;font-size:clamp(22px,2.4vw,30px);letter-spacing:.1em;margin:0 0 26px;color:#f0eee9}
+.lg-h span{display:block;font-family:var(--mono);font-size:10px;font-weight:400;letter-spacing:.44em;color:var(--dim);margin-top:10px}
+.lines{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border:1px solid var(--line)}
+.lines article{background:var(--bg-soft);padding:26px 24px}
+.lines article>h3{font-family:var(--serif);font-weight:500;font-size:17px;letter-spacing:.16em;margin:0 0 20px;color:#eeebe6}
+.chain{list-style:none;margin:0;padding:0}
+.chain li{position:relative;padding:0 0 20px 20px;border-left:1px solid rgba(193,18,31,.3)}
+.chain li:last-child{padding-bottom:0}
+.chain li::before{content:"";position:absolute;left:-4px;top:9px;width:7px;height:7px;border-radius:50%;background:var(--bg);border:1px solid var(--red-bright)}
+.chain b{display:block;font-family:var(--serif);font-weight:500;font-size:15px;letter-spacing:.1em;color:#e9e6e0}
+.chain span{display:block;font-size:12.5px;color:var(--muted);line-height:1.85;margin-top:2px}
+.chain .hl b{color:var(--red-bright)}
+@media(max-width:860px){.lines{grid-template-columns:1fr}}
+
+
+/* ---------- people progression (lines -> grid -> close) ---------- */
+.pa-step{padding-top:clamp(26px,3.4vw,44px);transition:opacity .7s ease,filter .7s ease}
+.pa-step-grid{padding-bottom:6px}
+.people-archive[data-step="lines"] .pa-step-grid{display:none}
+.people-archive[data-step="all"] .pa-lines{opacity:.14;filter:blur(1.5px);transition:opacity .6s,filter .6s}
+.people-archive[data-step="grid"] .pa-lines{opacity:.14;filter:blur(1.5px)}
+.pa-rule{height:1px;background:var(--line);margin:0 0 clamp(18px,2.4vw,26px)}
 
 /* ---------- the dead one / game ---------- */
 .dead{background:linear-gradient(180deg,transparent,rgba(193,18,31,.05) 40%,transparent)}
@@ -403,6 +476,30 @@ body.eye .fig.ghost .ring{border-color:rgba(255,51,70,.95)}
   .rules-eye{padding:14px 16px;font-size:14px}
 }
 
+
+/* ledger scroll window + sfx button */
+.ledger-scroll{
+  height:clamp(300px,56vh,520px);overflow-y:auto;overscroll-behavior:contain;scroll-behavior:smooth;
+  scrollbar-width:thin;scrollbar-color:rgba(193,18,31,.5) transparent;
+  -webkit-mask-image:linear-gradient(180deg,transparent 0,#000 16px,#000 calc(100% - 20px),transparent 100%);
+  mask-image:linear-gradient(180deg,transparent 0,#000 16px,#000 calc(100% - 20px),transparent 100%);
+}
+.ledger-scroll::-webkit-scrollbar{width:6px}
+.ledger-scroll::-webkit-scrollbar-thumb{background:rgba(193,18,31,.45);border-radius:3px}
+.ledger-scroll::-webkit-scrollbar-track{background:transparent}
+.ledger-actions{display:flex;align-items:center;gap:12px}
+.sfx-btn{display:inline-flex;align-items:center;gap:8px;padding:11px 14px;border:1px solid rgba(255,255,255,.16);border-radius:2px;
+  font-family:var(--mono);font-size:9.5px;letter-spacing:.16em;color:var(--muted);transition:.3s;white-space:nowrap}
+.sfx-btn:hover{color:#fff;border-color:rgba(255,51,70,.7)}
+.sfx-btn .sfx-ico{color:var(--red-bright);font-size:12px}
+.sfx-btn[aria-pressed="false"]{color:#565b63;border-color:rgba(255,255,255,.08)}
+.sfx-btn[aria-pressed="false"] .sfx-ico{color:#565b63;text-decoration:line-through}
+@media(max-width:600px){
+  .ledger-actions{gap:8px}
+  .sfx-btn{padding:10px 11px}
+  .sfx-btn .sfx-ico{font-size:16px;line-height:1}
+  .sfx-btn .sfx-txt{display:none}
+}
 /* ---------- quotes ---------- */
 .quotes{display:grid;gap:1px;background:var(--line);border:1px solid var(--line)}
 .quote{margin:0;padding:clamp(28px,3.4vw,48px);background:var(--bg-soft);position:relative;overflow:hidden}
@@ -635,91 +732,65 @@ footer{border-top:1px solid var(--line);padding:clamp(50px,6vw,80px) 0 46px;posi
         <p class="sec-no">03 — PERSONS</p>
         <h2>三年三组的人们<span class="h2-en">TWENTY-SOMETHING SEATS, ONE EXTRA NAME</span></h2>
         <p class="sec-lede">1998 年，夜见山北中学三年三组。教室里坐着二十几个人，名册上却多出一个名字。</p>
+        <p class="people-teaser"><b>30</b> 个人。八个活了下来，一个已经死过一次，二十一个没有回来。</p>
+        <p class="people-cta"><button class="btn btn-primary" id="peopleBtn" type="button" aria-expanded="false" aria-controls="peopleArchive">人物档案 · 30 人 <span aria-hidden="true">↓</span></button></p>
       </div>
+    </div>
 
-      <div class="people">
-        <article class="person reveal">
-          <p class="person-no">01</p>
-          <p class="person-jp">さかきばら こういち</p>
-          <h3>榊原恒一</h3>
-          <span class="person-role">转学生</span>
-          <p>从东京转来夜见山市的少年。开学前因为气胸住进市立医院，在通往太平间的走廊上，遇见了一个抱着人偶、左眼蒙着眼罩的少女。</p>
-          <p class="person-cv">CV 阿部敦</p>
-        </article>
-
-        <article class="person reveal">
-          <p class="person-no">02</p>
-          <p class="person-jp">みさき めい</p>
-          <h3>见崎鸣</h3>
-          <span class="person-role">被无视的人</span>
-          <span class="person-stamp soft only-eye">義眼</span>
-          <p>坐在教室最后一排，独自画画的少女。原姓藤冈，四岁时摘除了左眼，装上母亲为她制作的人偶义眼。这一年，全班把她当作“不存在的人”。</p>
-          <p class="person-cv">CV 高森奈津美</p>
-        </article>
-
-        <article class="person reveal">
-          <p class="person-no">03</p>
-          <p class="person-jp">れいこ</p>
-          <h3>怜子</h3>
-          <span class="person-role">恒一的阿姨</span>
-          <span class="person-stamp only-eye">死者</span>
-          <p>恒一在夜见山市寄住的那一家，那位温柔、爱喝酒的阿姨。在这座小城里，她是恒一最亲近的大人。</p>
-          <p class="person-cv">CV 榊原奈绪子</p>
-        </article>
-
-        <article class="person reveal">
-          <p class="person-no">04</p>
-          <p class="person-jp">あかざわ いずみ</p>
-          <h3>赤泽泉美</h3>
-          <span class="person-role">班里的对策负责人</span>
-          <p>冷静、果断，也最早被恐惧压垮的人。她拼命想让全班活下去，哪怕要用最残酷的方式。</p>
-          <p class="person-cv">CV 米泽円</p>
-        </article>
-
-        <article class="person reveal">
-          <p class="person-no">05</p>
-          <p class="person-jp">てしがわら なおや</p>
-          <h3>勅使河原直哉</h3>
-          <span class="person-role">恒一的朋友</span>
-          <p>一头惹眼发型的热血少年，班里少有的、愿意把怀疑说出口的人。</p>
-          <p class="person-cv">CV 前野智昭</p>
-        </article>
-
-        <article class="person reveal">
-          <p class="person-no">06</p>
-          <p class="person-jp">さくらぎ ゆかり</p>
-          <h3>樱木由加利</h3>
-          <span class="person-role">班长</span>
-          <p>三年三组的班长。故事开始之后，第一个死去的人。</p>
-          <p class="person-cv">CV 野中蓝</p>
-        </article>
-
-        <article class="person reveal">
-          <p class="person-no">07</p>
-          <p class="person-jp">もちづき ゆうや</p>
-          <h3>望月优矢</h3>
-          <span class="person-role">同班同学</span>
-          <p>安静的学生，与见崎鸣之间有着不为人知的联系，也是少数肯接近她的人。</p>
-          <p class="person-cv">CV 山本和臣</p>
-        </article>
-
-        <article class="person reveal">
-          <p class="person-no">08</p>
-          <p class="person-jp">ちびき たつじ</p>
-          <h3>千曳辰治</h3>
-          <span class="person-role">图书室管理员</span>
-          <p>夜见山北中学图书室的管理员。二十六年来关于“灾厄”的记录，都藏在他看守的那排书架后面。</p>
-          <p class="person-cv">CV 平田广明</p>
-        </article>
-
-        <article class="person reveal">
-          <p class="person-no">09</p>
-          <p class="person-jp">くぼでら しょうじ</p>
-          <h3>久保寺绍二</h3>
-          <span class="person-role">班主任</span>
-          <p>三年三组的班主任。在一次次无法解释的死亡面前，他的精神被一点一点压垮。</p>
-          <p class="person-cv">CV 三户耕三</p>
-        </article>
+    <div class="people-archive" id="peopleArchive" hidden>
+      <div class="pa-inner">
+      <div class="wrap pa-lines pa-step">
+        <div class="lines-group">
+          <h3 class="lg-h">三条线<span>THREE THREADS</span></h3>
+          <div class="lines">
+            <article>
+              <h3>三神家</h3>
+              <ul class="chain">
+                <li><b>三神民江 · 三神亮平</b><span>恒一的外祖父母。女儿死后，外祖父的记忆一点点坏掉。</span></li>
+                <li><b>三神理津子</b><span>长女，旧姓三神。1972 年三年三组，与夜见山岬同班；1983 年去世，二十六岁。</span></li>
+                <li class="hl"><b>三神怜子</b><span>次女，比姐姐小十一岁。1998 年三年三组副班主任——这一年的「死者」。</span></li>
+                <li class="hl"><b>榊原恒一</b><span>理津子的儿子。管怜子叫「阿姨」。</span></li>
+              </ul>
+            </article>
+            <article>
+              <h3>见崎家 · 藤冈家</h3>
+              <ul class="chain">
+                <li><b>见崎雾果</b><span>人偶师。鸣的伯母，也是养母。</span></li>
+                <li class="hl"><b>见崎鸣</b><span>原姓藤冈。两岁时被送到见崎家，左眼是人偶义眼。</span></li>
+                <li class="hl"><b>藤冈未咲</b><span>鸣的双胞胎妹妹。血缘上是亲妹妹，名义上是表妹——「四月的死者」。</span></li>
+                <li><b>天根婆婆</b><span>雾果的姨母，守在工房门口。是她先漏了嘴。</span></li>
+              </ul>
+            </article>
+            <article>
+              <h3>1972 → 1998</h3>
+              <ul class="chain">
+                <li class="hl"><b>夜见山岬</b><span>1972 年。他死后，全班假装他还活着。</span></li>
+                <li><b>千曳辰治</b><span>那一年的班主任。把「假装」变成了诅咒的开始，此后二十六年都在记录。</span></li>
+                <li><b>松永克巳</b><span>1983 年。杀死「死者」，让灾厄停下，把方法录成了磁带。</span></li>
+                <li><b>1996 → 1998</b><span>怜子死在那一年。一年半后，她走了回来，站在讲台上。</span></li>
+              </ul>
+            </article>
+          </div>
+        </div>
+        <p class="pa-more"><a href="#close-people" data-goto="grid">▼ 接下一条线 · 人物档案（30 人）</a></p>
+      </div>
+      <div class="wrap pa-step pa-step-grid">
+        <div class="pa-rule"></div>
+        <div class="pa-bar">
+          <div class="pa-filters" role="tablist" aria-label="人物分组">
+            <button class="fbtn is-on" data-f="all" type="button">全部<em>30</em></button>
+            <button class="fbtn" data-f="main" type="button">主角<em>2</em></button>
+            <button class="fbtn" data-f="class" type="button">三年三组<em>14</em></button>
+            <button class="fbtn" data-f="teacher" type="button">教师<em>3</em></button>
+            <button class="fbtn" data-f="family" type="button">家人 · 相关<em>8</em></button>
+            <button class="fbtn" data-f="past" type="button">往届<em>3</em></button>
+          </div>
+          <span class="fcount" id="pcount">显示 30 / 30</span>
+        </div>
+        <div class="pgrid" id="pgrid"></div>
+        <p class="pa-note">以 TV 动画为准；小说、漫画、真人电影里的人名、死因与先后各有出入。本区含全篇剧透。</p>
+        <p class="pa-more"><a href="#close-people" data-goto="close">▼ 收起档案</a></p>
+      </div>
       </div>
     </div>
   </section>
@@ -798,16 +869,21 @@ footer{border-top:1px solid var(--line);padding:clamp(50px,6vw,80px) 0 46px;posi
           <span>1998</span>
         </div>
 
-        <p class="ledger-intro" id="ledgerIntro">
-          <b>21<i>ROWS</i></b>
-          4 月到 8 月，二十一行记录。<br>按下「点名」，从四月开始——别中途停下。
-        </p>
+        <div class="ledger-scroll" id="ledgerScroll">
+          <p class="ledger-intro" id="ledgerIntro">
+            <b>21<i>ROWS</i></b>
+            4 月到 8 月，二十一行记录。<br>按下「点名」，从四月开始——别中途停下。
+          </p>
 
-        <ol class="dlist" id="dlist" aria-live="polite"></ol>
+          <ol class="dlist" id="dlist" aria-live="polite"></ol>
+        </div>
 
         <div class="ledger-foot">
           <p class="call-status" id="callStatus">尚未点名 · 出席簿上还是 21 行</p>
-          <button class="btn btn-primary" id="callBtn">点名</button>
+          <div class="ledger-actions">
+            <button class="sfx-btn" id="sfxBtn" aria-pressed="true" title="音效 開 / 閉"><span class="sfx-ico">♪</span><span class="sfx-txt">音效 開</span></button>
+            <button class="btn btn-primary" id="callBtn">点名</button>
+          </div>
         </div>
       </div>
 
@@ -1028,6 +1104,227 @@ footer{border-top:1px solid var(--line);padding:clamp(50px,6vw,80px) 0 46px;posi
     fibers.appendChild(frag);
   }
 
+
+  /* ---------- synthesized sfx (no audio files) ---------- */
+  var Sfx = (function () {
+    var ctx = null, master = null, rev = null, buf = null, enabled = true;
+    var drone = null, droneGain = null;
+    try { if (localStorage.getItem('another-sfx') === '0') enabled = false; } catch (e) {}
+
+    function makeIR(c) {
+      var sr = c.sampleRate, len = Math.floor(sr * 3.4), b = c.createBuffer(2, len, sr);
+      for (var ch = 0; ch < 2; ch++) {
+        var d = b.getChannelData(ch), last = 0;
+        for (var i = 0; i < len; i++) {
+          var t = i / len;
+          var v = (Math.random() * 2 - 1) * Math.pow(1 - t, 3.1);
+          last = last * 0.74 + v * 0.26;
+          d[i] = last * (i < 500 ? i / 500 : 1);
+        }
+      }
+      return b;
+    }
+
+    function ac() {
+      if (!enabled) return null;
+      var AC = window.AudioContext || window.webkitAudioContext;
+      if (!AC) return null;
+      if (!ctx) {
+        try {
+          ctx = new AC();
+          var comp = ctx.createDynamicsCompressor();
+          comp.threshold.value = -14; comp.knee.value = 16; comp.ratio.value = 7;
+          comp.attack.value = 0.002; comp.release.value = 0.26;
+          master = ctx.createGain();
+          master.gain.value = 0.85;
+          master.connect(comp); comp.connect(ctx.destination);
+
+          rev = ctx.createConvolver();
+          rev.buffer = makeIR(ctx);
+          var rg = ctx.createGain(); rg.gain.value = 1.0;
+          rev.connect(rg); rg.connect(master);
+        } catch (e) { return null; }
+      }
+      if (ctx.state === 'suspended' && ctx.resume) ctx.resume();
+      return ctx;
+    }
+    function noise(c) {
+      if (!buf) {
+        buf = c.createBuffer(1, Math.floor(c.sampleRate * 3.2), c.sampleRate);
+        var d = buf.getChannelData(0);
+        for (var i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
+      }
+      return buf;
+    }
+    function drive(c, k) {
+      var ws = c.createWaveShaper(), n = 2048, curve = new Float32Array(n);
+      for (var i = 0; i < n; i++) {
+        var x = (i * 2) / n - 1;
+        curve[i] = Math.tanh(k * x);
+      }
+      ws.curve = curve; ws.oversample = '2x';
+      return ws;
+    }
+    function route(c, node, wet) {
+      node.connect(master);
+      if (wet && rev) {
+        var g = c.createGain(); g.gain.value = wet;
+        node.connect(g); g.connect(rev);
+      }
+    }
+    // tone(c, type, f0, f1, dur, vol, { drive, wet, attack, delay })
+    function tone(c, type, f0, f1, dur, vol, opt) {
+      opt = opt || {};
+      var t = c.currentTime + (opt.delay || 0);
+      var o = c.createOscillator(), g = c.createGain();
+      o.type = type || 'sine';
+      o.frequency.setValueAtTime(f0, t);
+      if (f1 && f1 !== f0) o.frequency.exponentialRampToValueAtTime(Math.max(f1, 8), t + dur);
+      var tail = g;
+      if (opt.drive) {
+        var ws = drive(c, opt.drive);
+        g.connect(ws); tail = ws;
+      }
+      route(c, tail, opt.wet || 0);
+      var a = opt.attack == null ? 0.008 : opt.attack;
+      g.gain.setValueAtTime(0.0001, t);
+      g.gain.linearRampToValueAtTime(vol, t + a);
+      g.gain.exponentialRampToValueAtTime(0.0001, t + dur + 0.06);
+      o.connect(g);
+      o.start(t); o.stop(t + dur + 0.5);
+    }
+    // burst(c, { f, f1, q, dur, vol, attack, delay, wet, type })
+    function burst(c, o) {
+      var t = c.currentTime + (o.delay || 0);
+      var n = c.createBufferSource(); n.buffer = noise(c); n.loop = true;
+      var f = c.createBiquadFilter();
+      f.type = o.type || 'bandpass';
+      f.Q.value = o.q == null ? 1 : o.q;
+      f.frequency.setValueAtTime(o.f, t);
+      if (o.f1) f.frequency.exponentialRampToValueAtTime(Math.max(o.f1, 20), t + o.dur);
+      var g = c.createGain();
+      var a = o.attack == null ? Math.min(0.02, o.dur * 0.3) : o.attack;
+      g.gain.setValueAtTime(0.0001, t);
+      g.gain.linearRampToValueAtTime(o.vol, t + a);
+      g.gain.exponentialRampToValueAtTime(0.0001, t + o.dur);
+      n.connect(f); f.connect(g);
+      route(c, g, o.wet || 0);
+      n.start(t); n.stop(t + o.dur + 0.2);
+    }
+
+    return {
+      isOn: function () { return enabled; },
+      setOn: function (v) {
+        enabled = !!v;
+        try { localStorage.setItem('another-sfx', enabled ? '1' : '0'); } catch (e) {}
+        if (!enabled) {
+          if (droneGain && ctx) { try { droneGain.gain.cancelScheduledValues(ctx.currentTime); droneGain.gain.setTargetAtTime(0, ctx.currentTime, 0.2); } catch (e) {} }
+          if (ctx) { try { ctx.suspend(); } catch (e) {} }
+        }
+        if (enabled) ac();
+      },
+      resume: function () { ac(); },
+      tick: function () {
+        var c = ac(); if (c) tone(c, 'sine', 880, 600, 0.06, 0.12, { wet: 0.2 });
+      },
+      stamp: function () {
+        var c = ac(); if (!c) return;
+        var p = 0.92 + Math.random() * 0.16;
+        tone(c, 'sine', 118 * p, 30, 0.44, 1.15, { drive: 2.4, wet: 0.35, attack: 0.004 });
+        tone(c, 'triangle', 74 * p, 42, 0.24, 0.45, { attack: 0.003, wet: 0.2 });
+        burst(c, { f: 2100, q: 0.8, dur: 0.05, vol: 0.5, wet: 0.25 });
+        burst(c, { f: 380, q: 0.6, dur: 0.32, vol: 0.34, wet: 0.35 });
+        tone(c, 'sine', 1320 * p, 1150 * p, 0.4, 0.05, { wet: 0.5 });
+      },
+      month: function () {
+        var c = ac(); if (!c) return;
+        tone(c, 'sawtooth', 37.5, 37.5, 2.6, 0.28, { attack: 0.14, wet: 0.3 });
+        tone(c, 'sawtooth', 39.9, 39.9, 2.6, 0.28, { attack: 0.14, wet: 0.3 });
+        tone(c, 'sine', 56, 25, 2.2, 0.8, { attack: 0.04, wet: 0.45, drive: 1.6 });
+        burst(c, { f: 260, q: 0.7, dur: 1.7, vol: 0.16, wet: 0.5, attack: 0.22 });
+      },
+      finale: function () {
+        var c = ac(); if (!c) return;
+        tone(c, 'sine', 80, 17, 3.2, 1.35, { drive: 2.2, wet: 0.5, attack: 0.006 });
+        tone(c, 'triangle', 130, 34, 0.7, 0.7, { attack: 0.003, wet: 0.3 });
+        burst(c, { f: 1500, f1: 60, q: 0.5, dur: 4.0, vol: 0.5, wet: 0.7, attack: 0.02 });
+        tone(c, 'sawtooth', 233.1, 233.1, 3.6, 0.09, { attack: 0.5, wet: 0.7 });
+        tone(c, 'sawtooth', 246.9, 246.9, 3.6, 0.09, { attack: 0.5, wet: 0.7 });
+        tone(c, 'sawtooth', 349.2, 349.2, 3.0, 0.06, { attack: 0.7, wet: 0.7 });
+      },
+      bad: function () {
+        var c = ac(); if (!c) return;
+        tone(c, 'sawtooth', 98, 66, 0.55, 0.5, { drive: 3, wet: 0.25, attack: 0.005 });
+        tone(c, 'square', 103, 97, 0.45, 0.15, { wet: 0.2 });
+        burst(c, { f: 300, q: 0.8, dur: 0.34, vol: 0.3, wet: 0.25 });
+      },
+      bell: function () {
+        var c = ac(); if (!c) return;
+        tone(c, 'sine', 220, 220, 3.4, 0.5, { attack: 0.004, wet: 0.6 });
+        tone(c, 'sine', 329.6, 329.6, 3.0, 0.3, { wet: 0.6 });
+        tone(c, 'sine', 443, 440, 2.4, 0.16, { wet: 0.6 });
+        tone(c, 'sine', 56, 26, 2.8, 0.7, { drive: 1.4, wet: 0.35, attack: 0.012 });
+        burst(c, { f: 2600, q: 1.5, dur: 0.08, vol: 0.12, wet: 0.5 });
+      },
+      gate: function () {
+        var c = ac(); if (!c) return;
+        burst(c, { f: 180, f1: 1900, q: 0.8, dur: 0.95, vol: 0.26, wet: 0.4, attack: 0.55 });
+        tone(c, 'sine', 96, 24, 2.2, 1.05, { drive: 1.9, wet: 0.45, attack: 0.02, delay: 0.18 });
+        burst(c, { f: 220, q: 0.6, dur: 2.2, vol: 0.3, wet: 0.6, delay: 0.18 });
+      },
+      shimmer: function (up) {
+        var c = ac(); if (!c) return;
+        var t = c.currentTime;
+        var n = c.createBufferSource(); n.buffer = noise(c); n.loop = true;
+        var f = c.createBiquadFilter(); f.type = 'bandpass'; f.Q.value = 1.1;
+        f.frequency.setValueAtTime(up ? 300 : 1700, t);
+        f.frequency.exponentialRampToValueAtTime(up ? 1700 : 300, t + 0.55);
+        var g = c.createGain();
+        g.gain.setValueAtTime(0.0001, t);
+        g.gain.linearRampToValueAtTime(0.34, t + 0.14);
+        g.gain.exponentialRampToValueAtTime(0.0001, t + 0.65);
+        n.connect(f); f.connect(g); route(c, g, 0.4);
+        n.start(t); n.stop(t + 0.8);
+        tone(c, 'sine', up ? 62 : 118, up ? 126 : 46, 0.8, 0.4, { wet: 0.4, delay: 0.05 });
+      },
+      /* 点名期间的底噪：低频嗡鸣 + 房间噪声 */
+      droneOn: function () {
+        var c = ac(); if (!c || drone) return;
+        var t = c.currentTime;
+        droneGain = c.createGain();
+        droneGain.gain.setValueAtTime(0.0001, t);
+        droneGain.gain.linearRampToValueAtTime(0.2, t + 1.6);
+        droneGain.connect(master);
+        var lp = c.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = 130; lp.Q.value = 3;
+        lp.connect(droneGain);
+        drone = [];
+        [36.7, 38.9, 55].forEach(function (f, i) {
+          var o = c.createOscillator(); o.type = i === 2 ? 'sine' : 'sawtooth';
+          o.frequency.value = f;
+          var g = c.createGain(); g.gain.value = i === 2 ? 0.5 : 0.22;
+          o.connect(g); g.connect(lp); o.start(t);
+          drone.push(o);
+        });
+        var n = c.createBufferSource(); n.buffer = noise(c); n.loop = true;
+        var nf = c.createBiquadFilter(); nf.type = 'bandpass'; nf.frequency.value = 420; nf.Q.value = 0.5;
+        var ng = c.createGain(); ng.gain.value = 0.12;
+        n.connect(nf); nf.connect(ng); ng.connect(droneGain); n.start(t);
+        drone.push(n);
+      },
+      droneOff: function () {
+        if (!droneGain || !ctx) return;
+        try {
+          droneGain.gain.cancelScheduledValues(ctx.currentTime);
+          droneGain.gain.setTargetAtTime(0.0001, ctx.currentTime, 0.5);
+        } catch (e) {}
+        var d = drone; drone = null; droneGain = null;
+        setTimeout(function () {
+          (d || []).forEach(function (n) { try { n.stop(); } catch (e) {} });
+        }, 2600);
+      }
+    };
+  })();
+
   /* ---------- dust ---------- */
   var canvas = document.getElementById('dust');
   if (canvas && canvas.getContext && !reduce) {
@@ -1086,6 +1383,7 @@ footer{border-top:1px solid var(--line);padding:clamp(50px,6vw,80px) 0 46px;posi
   function openGate() {
     if (!dead || dead.classList.contains('open')) return;
     dead.classList.add('open');
+    Sfx.gate();
     if (gate) gate.setAttribute('aria-hidden', 'true');
     var body = document.getElementById('deadBody');
     if (body) body.removeAttribute('inert');
@@ -1147,6 +1445,7 @@ footer{border-top:1px solid var(--line);padding:clamp(50px,6vw,80px) 0 46px;posi
     suspects.forEach(function (b) { b.disabled = true; });
     dead.classList.add('solved');
     doFlash();
+    Sfx.bell();
     if (status) {
       status.textContent = '『让死者回归死亡』——现象，停止。';
       status.classList.remove('bad');
@@ -1172,6 +1471,7 @@ footer{border-top:1px solid var(--line);padding:clamp(50px,6vw,80px) 0 46px;posi
       btn.classList.add('wrong');
       btn.disabled = true;
       doFlash();
+      Sfx.bad();
       if (status) {
         status.textContent = wrongLines[Math.min(tries - 1, wrongLines.length - 1)] + '（已猜 ' + tries + ' 次）';
         status.classList.add('bad');
@@ -1189,6 +1489,364 @@ footer{border-top:1px solid var(--line);padding:clamp(50px,6vw,80px) 0 46px;posi
       }
     });
   }
+
+
+  /* ---------- people archive ---------- */
+  var PEOPLE = [
+    { no: '01', cn: '榊原恒一', kana: 'さかきばら こういち', cat: 'main', status: 'alive',
+      role: '三年三组 · 转学生',
+      short: '从东京转来夜见山市的少年。因为气胸住院，在通往太平间的走廊上，遇见了一个抱着人偶、左眼蒙着眼罩的少女。',
+      more: [
+        ['起因', '母亲是夜见山北中的毕业生，父亲在海外工作，他寄住在阿姨怜子家里。'],
+        ['转折', '打破「不要和见崎说话」的规矩之后，他自己也被当成了「不存在的人」。'],
+        ['结局', '活了下来。他亲手杀死了最亲近的那个人，而几个月后，全班只有他还记得她。'],
+        ['声优', '阿部敦']
+      ] },
+    { no: '02', cn: '见崎鸣', kana: 'みさき めい', cat: 'main', status: 'alive',
+      role: '三年三组 ·「不存在的人」',
+      short: '左眼缠着眼罩，独自坐在教室最后一排画画的少女。原姓藤冈，四岁摘除左眼，装着母亲做的人偶义眼。',
+      more: [
+        ['人偶之眼', '那只绿色的义眼能看见死人与将死之人身上的「死亡之色」——所以她总把它遮起来。'],
+        ['家', '住在御先町（读作 Misaki）的人偶工房「夜见的黄昏下、空洞的苍之瞳 M 工作室」楼上。'],
+        ['为什么是她', '名字读作 Misaki、住在御先町，又不爱说话。同学把她推举成「不存在的人」，她答应了。'],
+        ['她早就知道', '从一开始，她就看得出谁是「死者」。'],
+        ['声优', '高森奈津美']
+      ] },
+    { no: '03', cn: '赤泽泉美', kana: 'あかざわ いずみ', cat: 'class', status: 'dead',
+      role: '三年三组 · 对策系',
+      short: '把维持班级秩序当成自己责任的人。冷静、强硬、成绩好，也最先被恐惧逼到极限。',
+      more: [
+        ['结局', '合宿最后，为护住恒一，被雷劈碎的玻璃刺穿全身。'],
+        ['心结', '她的表哥赤泽和马，一年半前死在那一年的事故里。'],
+        ['最后的话', '她告诉恒一：一年半前，她见过他。'],
+        ['声优', '米泽円']
+      ] },
+    { no: '04', cn: '勅使河原直哉', kana: 'てしがわら なおや', cat: 'class', status: 'alive',
+      role: '三年三组 · 恒一的朋友',
+      short: '一头惹眼发型的热血少年，恒一最要好的朋友，也是班里少有的、愿意把怀疑说出口的人。',
+      more: [
+        ['结局', '活了下来。'],
+        ['脾气', '合宿里差点把风见推下阳台，怀疑的种子也是从那一刻起在全班蔓延。'],
+        ['声优', '前野智昭']
+      ] },
+    { no: '05', cn: '望月优矢', kana: 'もちづき ゆうや', cat: 'class', status: 'alive',
+      role: '三年三组 · 恒一的朋友',
+      short: '安静的同学，与鸣有来往，也是少数肯接近她的人。旧校舍那盘录音带，是他递出来的。',
+      more: [
+        ['结局', '活了下来。'],
+        ['声优', '山本和臣']
+      ] },
+    { no: '06', cn: '樱木由加利', kana: 'さくらぎ ゆかり', cat: 'class', status: 'dead',
+      role: '三年三组 · 班长',
+      short: '三年三组的班长，对策系之一。5 月 26 日，听说母亲出了车祸，冲下楼梯——伞尖刺进了喉咙。',
+      more: [
+        ['同一天', '母亲三枝子也在同一天死于车祸。'],
+        ['位置', '她是观众「看见」的第一个死者，却不是这一年真正最早的那一个。'],
+        ['声优', '野中蓝']
+      ] },
+    { no: '07', cn: '风见智彦', kana: 'かざみ ともひこ', cat: 'class', status: 'dead',
+      role: '三年三组',
+      short: '合宿中认定恒一就是「死者」，拿着刀追了出去。',
+      more: [
+        ['死因', '被赤泽用铁棒击中后脑。'],
+        ['在那之前', '他刺中了松井亚纪和金木杏子。'],
+        ['声优', '市来光弘']
+      ] },
+    { no: '08', cn: '杉浦多佳子', kana: 'すぎうら たかこ', cat: 'class', status: 'dead',
+      role: '三年三组',
+      short: '赤泽的朋友。精神一点点垮掉，合宿中抢过广播宣布「见崎鸣就是死者」，号召全班杀了她。',
+      more: [
+        ['死因', '追进黑暗时，散落的电线绕住了她的脖子。']
+      ] },
+    { no: '09', cn: '小椋由美', kana: 'おぐら ゆみ', cat: 'class', status: 'dead',
+      role: '三年三组',
+      short: '哥哥敦志死后，她把一切都归咎于鸣。追到窗边，脚下打滑，从二楼摔了下去。',
+      more: [
+        ['死因', '摔断颈椎，当场死亡。']
+      ] },
+    { no: '10', cn: '绫野彩', kana: 'あやの あや', cat: 'class', status: 'dead',
+      role: '三年三组',
+      short: '想带着一家人逃离夜见山。搬家途中，落石砸穿挡风玻璃——车坠下了山崖。',
+      more: [
+        ['同车', '父母也没有回来。'],
+        ['另一面', '她在演剧部，千曳指导过她。']
+      ] },
+    { no: '11', cn: '中尾顺太', kana: 'なかお じゅんた', cat: 'class', status: 'dead',
+      role: '三年三组',
+      short: '出门前在家摔了一跤，撞到了头。海边捡球的时候，他就那样倒了下去。',
+      more: [
+        ['死因', '先死于脑挫伤；随后被快艇的螺旋桨卷住。']
+      ] },
+    { no: '12', cn: '王子诚', kana: 'おうじ まこと', cat: 'class', status: 'dead',
+      role: '三年三组',
+      short: '他推开了食堂的门——爆燃的火焰，正等在门的另一边。',
+      more: [
+        ['死因', '瞬间的爆燃。']
+      ] },
+    { no: '13', cn: '松井亚纪', kana: 'まつい あき', cat: 'class', status: 'dead',
+      role: '三年三组',
+      short: '在逃命的最后一刻，被慌张的风见刺中。' },
+    { no: '14', cn: '金木杏子', kana: 'かねき きょうこ', cat: 'class', status: 'dead',
+      role: '三年三组',
+      short: '跟着松井一起逃，被风见刺穿了背。' },
+    { no: '15', cn: '川堀健藏', kana: 'かわほり けんぞう', cat: 'class', status: 'dead',
+      role: '三年三组',
+      short: '往外逃的时候，一根柱子倒了下来。' },
+    { no: '16', cn: '水野猛', kana: 'みずの たける', cat: 'class', status: 'alive',
+      role: '三年三组 · 水野早苗的弟弟',
+      short: '水野早苗的弟弟。动画里他没去合宿，所以活了下来。',
+      more: [
+        ['版本差异', '原作里，他死在了合宿。']
+      ] },
+    { no: '17', cn: '三神怜子 / 怜子', kana: 'みかみ れいこ', cat: 'teacher', status: 'thedead',
+      role: '三年三组副班主任 · 美术老师 · 恒一的阿姨',
+      short: '恒一寄住的那一家，那位温柔、爱喝酒的阿姨——同时，也是三年三组的副班主任。',
+      more: [
+        ['真相', '一年半前她已经死了：被连续杀人魔刺伤后落水。1998 年，她成了混进三年三组的「多余的人」。'],
+        ['她自己也不知道', '记忆被改写，她照常上课、点名、回家做饭。'],
+        ['结局', '8 月 9 日，恒一亲手杀了她。几天后，班里几乎没有人再记得她的名字。'],
+        ['注', '动画的演职员表把她的两个身份分开署名，为的是不在播出前暴露。'],
+        ['声优', '榊原奈绪子（三神老师：宫牧美沙代）']
+      ] },
+    { no: '18', cn: '久保寺绍二', kana: 'くぼでら しょうじ', cat: 'teacher', status: 'dead',
+      role: '三年三组 · 班主任',
+      short: '三年三组的班主任。母亲中风卧床，他一边照顾，一边面对班里接连不断的死。',
+      more: [
+        ['结局', '7 月 13 日，他先用枕头闷死了母亲，然后当着全班的面，把刀刺进自己的喉咙。'],
+        ['声优', '三户耕三']
+      ] },
+    { no: '19', cn: '千曳辰治', kana: 'ちびき たつじ', cat: 'teacher', status: 'alive',
+      role: '第二图书室 · 司书',
+      short: '白发、一身黑，被学生叫作「图书室的主人」。1972 年——灾厄开始的那一年——三年三组的班主任。',
+      more: [
+        ['心结', '当年，正是他把死去的夜见山岬当成了「还活着」。'],
+        ['记录', '此后二十六年，他把每一届「有事之年」的名单、死因与对策，一份份存进图书室。'],
+        ['1976 / 1979', '他又两度担任三年三组的班主任，每一年都死了很多学生和家长。他辞去教职，留了下来。'],
+        ['1998', '合宿现场，他做了三神老师的帮手。'],
+        ['声优', '平田广明']
+      ] },
+    { no: '20', cn: '见崎雾果', kana: 'みさき きりか', cat: 'family', status: 'alive',
+      role: '人偶师 · 鸣的养母',
+      short: '人偶工房「夜见的黄昏下、空洞的苍之瞳 M 工作室」的主人。白天关在工房里，很少下楼。',
+      more: [
+        ['名字', '本名见崎幸代，「雾果」是雅号。'],
+        ['身世', '她是鸣的伯母。鸣被送来的时候，她刚失去了自己的孩子。'],
+        ['那双眼', '鸣的义眼，是她亲手做的。'],
+        ['声优', '原田ひとみ']
+      ] },
+    { no: '21', cn: '藤冈未咲', kana: 'ふじおか みさき', cat: 'family', status: 'dead',
+      role: '鸣的双胞胎妹妹',
+      short: '和鸣长得一模一样的女孩。名义上是鸣的表妹，血缘上是她的双胞胎妹妹。',
+      more: [
+        ['结局', '1998 年 4 月，病情突然恶化，去世。她是这一年的第一位死者——「四月的死者」。'],
+        ['约定', '鸣答应送她一具人偶。人偶最后放在了太平间。'],
+        ['声优', '五十岚裕美']
+      ] },
+    { no: '22', cn: '榊原理津子', kana: 'さかきばら りつこ', cat: 'family', status: 'dead',
+      role: '恒一的母亲',
+      short: '二十六年前，三年三组的学生，和夜见山岬同班。十五年前，她回夜见山娘家生下恒一。',
+      more: [
+        ['结局', '产后身体没有恢复，二十六岁就去世了。'],
+        ['关系', '旧姓三神，是怜子的姐姐。恒一从没真正见过她。']
+      ] },
+    { no: '23', cn: '水野早苗', kana: 'みずの さなえ', cat: 'family', status: 'dead',
+      role: '夜见山市立医院 · 护士',
+      short: '夜见山市立医院的护士，水野猛的姐姐。替恒一查过「戴眼罩的女孩」的事。',
+      more: [
+        ['结局', '6 月 3 日，她走进那部老电梯。缆绳断了。'],
+        ['声优', '吉田圣子']
+      ] },
+    { no: '24', cn: '高林郁夫', kana: 'たかばやし いくお', cat: 'family', status: 'dead',
+      role: '三年三组',
+      short: '先天性心脏病，体育课总在旁边看着。想对恒一说出班级的规矩，话到一半就倒了下去。',
+      more: [
+        ['关系', '他的外公外婆，就是咲谷纪念馆的管理人沼田夫妇。']
+      ] },
+    { no: '25', cn: '沼田谦作', kana: 'ぬまた けんさく', cat: 'family', status: 'dead',
+      role: '合宿所「咲谷纪念馆」· 管理人',
+      short: '高林郁夫的外公，合宿所的管理人。被妻子刺死在厨房。' },
+    { no: '26', cn: '沼田峰子', kana: 'ぬまた みねこ', cat: 'family', status: 'dead',
+      role: '合宿所「咲谷纪念馆」· 管理人',
+      short: '高林郁夫的外婆。外孙死后，她彻底失控——用刀和餐签杀死了丈夫，也杀死了好几个学生。',
+      more: [
+        ['结局', '最后被千曳制伏。']
+      ] },
+    { no: '27', cn: '小椋敦志', kana: 'おぐら あつし', cat: 'family', status: 'dead',
+      role: '小椋由美的哥哥',
+      short: '一直待在家里。一台失控的工程车冲进屋里，撞倒了他。' },
+    { no: '28', cn: '夜见山岬', kana: 'よみやま みさき', cat: 'past', status: 'dead',
+      role: '1972 年 · 三年三组',
+      short: '二十六年前，三年三组那个很受欢迎的学生。他死后，全班决定假装他还活着。',
+      more: [
+        ['后果', '毕业照上，他出现在那个空出来的座位上。第二年，「灾厄」开始。']
+      ] },
+    { no: '29', cn: '松永克巳', kana: 'まつなが かつみ', cat: 'past', status: 'alive',
+      role: '1983 年 · 三年三组',
+      short: '十五年前那一年，他意外地杀死了那个「死者」，灾厄就此停止。',
+      more: [
+        ['留下', '他把方法录进磁带，放在旧校舍，等着下一届发现它：「让死者回归死亡」。']
+      ] },
+    { no: '30', cn: '赤泽和马', kana: 'あかざわ かずま', cat: 'past', status: 'dead',
+      role: '1996 年 · 三年三组',
+      short: '赤泽泉美的表哥。一年半前那一年里死去的人之一。' }
+  ];
+
+  var PST = {
+    alive: { label: '生还', cls: 'tag--alive' },
+    dead: { label: '死亡', cls: 'tag--dead' },
+    thedead: { label: '死者', cls: 'tag--thedead' }
+  };
+
+  var pgrid = document.getElementById('pgrid');
+  var archive = document.getElementById('peopleArchive');
+  var peopleBtn = document.getElementById('peopleBtn');
+  var pcount = document.getElementById('pcount');
+  var cards = [];
+  var built = false;
+
+  function escP(t) {
+    return String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+  }
+
+  function buildPeople() {
+    if (built || !pgrid) return;
+    built = true;
+    var frag = document.createDocumentFragment();
+    PEOPLE.forEach(function (p) {
+      var st = PST[p.status];
+      var art = document.createElement('article');
+      art.className = 'pcard';
+      art.dataset.cat = p.cat;
+      var html =
+        '<div class="pc-top"><span class="pc-no">' + p.no + '</span>' +
+        '<span class="tag ' + st.cls + '">' + st.label + '</span></div>' +
+        '<p class="pc-kana">' + escP(p.kana) + '</p>' +
+        '<h3>' + escP(p.cn) + '</h3>' +
+        '<span class="pc-role">' + escP(p.role) + '</span>' +
+        '<p class="pc-short">' + escP(p.short) + '</p>';
+      if (p.more && p.more.length) {
+        html += '<details class="pc-more"><summary>档案</summary><dl>';
+        p.more.forEach(function (row) {
+          html += '<dt>' + escP(row[0]) + '</dt><dd>' + escP(row[1]) + '</dd>';
+        });
+        html += '</dl></details>';
+      }
+      if (p.no === '02') html += '<span class="person-stamp soft only-eye">義眼</span>';
+      if (p.no === '17') html += '<span class="person-stamp only-eye">死者</span>';
+      art.innerHTML = html;
+      frag.appendChild(art);
+      cards.push(art);
+    });
+    pgrid.appendChild(frag);
+  }
+
+  function applyPeopleFilter(f) {
+    var shown = 0;
+    cards.forEach(function (c) {
+      var ok = (f === 'all') || (c.dataset.cat === f);
+      c.classList.toggle('is-hidden', !ok);
+      c.classList.remove('enter');
+      if (ok) {
+        shown++;
+        void c.offsetWidth;
+        c.classList.add('enter');
+      }
+    });
+    if (pcount) pcount.textContent = '显示 ' + shown + ' / ' + cards.length;
+  }
+
+  var fbtns = Array.prototype.slice.call(document.querySelectorAll('.pa-filters .fbtn'));
+  fbtns.forEach(function (b) {
+    b.addEventListener('click', function () {
+      fbtns.forEach(function (x) { x.classList.toggle('is-on', x === b); });
+      applyPeopleFilter(b.dataset.f);
+      Sfx.tick();
+    });
+  });
+
+  var paLines = document.querySelector('.people-archive .pa-lines');
+  var paGridWrap = document.querySelector('.people-archive .pa-step-grid');
+
+  function paStep(step) {
+    if (!archive) return;
+    archive.dataset.step = step;
+  }
+
+  function scrollToEl(el, off) {
+    if (!el || !el.scrollIntoView) return;
+    var y = el.getBoundingClientRect().top + window.scrollY - (off == null ? 74 : off);
+    window.scrollTo({ top: y, behavior: reduce ? 'auto' : 'smooth' });
+  }
+
+  function markBtn(mode) {
+    if (!peopleBtn) return;
+    peopleBtn.setAttribute('aria-expanded', mode === 'closed' ? 'false' : 'true');
+    if (mode === 'closed') peopleBtn.innerHTML = '人物档案 · 30 人 <span aria-hidden="true">↓</span>';
+    else if (mode === 'lines') peopleBtn.innerHTML = '收起人物档案 <span aria-hidden="true">↑</span>';
+    else peopleBtn.innerHTML = '收起人物档案 <span aria-hidden="true">↑</span>';
+  }
+
+  function openPeople(step, scroll) {
+    if (!archive) return;
+    buildPeople();
+    if (archive.hasAttribute('hidden')) {
+      archive.removeAttribute('hidden');
+      archive.classList.add('open');
+      Sfx.resume();
+      Sfx.gate();
+      doFlash();
+    }
+    step = step || 'lines';
+    paStep(step);
+    markBtn(step);
+    if (scroll) {
+      setTimeout(function () { scrollToEl(archive, 74); }, reduce ? 0 : 220);
+    }
+  }
+
+  function goGrid() {
+    if (!archive || archive.hasAttribute('hidden')) return;
+    paStep('grid');
+    markBtn('grid');
+    Sfx.tick();
+    setTimeout(function () { scrollToEl(paGridWrap, 74); }, reduce ? 0 : 30);
+    setTimeout(function () { scrollToEl(paGridWrap, 74); }, reduce ? 0 : 420);
+  }
+
+  function closePeople() {
+    if (!archive || archive.hasAttribute('hidden')) return;
+    archive.setAttribute('hidden', '');
+    archive.classList.remove('open');
+    delete archive.dataset.step;
+    markBtn('closed');
+    Sfx.tick();
+    if (peopleBtn) {
+      setTimeout(function () {
+        scrollToEl(peopleBtn, Math.round((window.innerHeight - peopleBtn.offsetHeight) / 2));
+      }, 40);
+    }
+  }
+
+  if (peopleBtn) {
+    peopleBtn.addEventListener('click', function () {
+      if (!archive) return;
+      if (archive.hasAttribute('hidden')) openPeople('lines', true);
+      else closePeople();
+    });
+  }
+
+  // "▼ 接下一条线" buttons inside the archive
+  Array.prototype.slice.call(document.querySelectorAll('.people-archive .pa-more a')).forEach(function (a) {
+    a.addEventListener('click', function (e) {
+      e.preventDefault();
+      var to = a.getAttribute('data-goto');
+      if (to === 'grid') goGrid();
+      else closePeople();
+    });
+  });
+
+  // deep link: loading the page with #lines opens at that step
+  if (location.hash === '#lines') openPeople('lines', false);
 
   /* ---------- roll call: 点名 ---------- */
   var DEATHS = [
@@ -1270,18 +1928,39 @@ footer{border-top:1px solid var(--line);padding:clamp(50px,6vw,80px) 0 46px;posi
 
   var totalRows = dlist ? dlist.querySelectorAll('.drow').length : 0;
 
+  var ledgerScroll = document.getElementById('ledgerScroll');
+  var rollStarted = false;
+
+  function scrollLedgerIntoView() {
+    if (!ledger) return;
+    var r = ledger.getBoundingClientRect();
+    var want = Math.round(r.top + window.scrollY - 82);
+    if (Math.abs(want - window.scrollY) < 3) return;
+    window.scrollTo({ top: want, behavior: reduce ? 'auto' : 'smooth' });
+  }
+
   function rollOnce() {
     if (!dlist) return;
-    var next = dlist.querySelector('.is-hidden');
-    if (!next) return;
-    if (next.classList.contains('dmon')) {
-      next.classList.remove('is-hidden');
-      next.classList.add('in');
-      next = dlist.querySelector('.is-hidden');
-      if (!next) return;
+    var first = dlist.querySelector('.is-hidden');
+    if (!first) return;
+    var monthShown = false;
+    if (first.classList.contains('dmon')) {
+      first.classList.remove('is-hidden');
+      first.classList.add('in');
+      monthShown = true;
+      first = dlist.querySelector('.is-hidden');
+      if (!first) return;
     }
-    next.classList.remove('is-hidden');
-    next.classList.add('in');
+    first.classList.remove('is-hidden');
+    first.classList.add('in');
+    var isFinal = first.classList.contains('final');
+
+    if (!rollStarted) {
+      rollStarted = true;
+      scrollLedgerIntoView();
+      Sfx.resume();
+      Sfx.droneOn();
+    }
 
     if (ledgerIntro) ledgerIntro.style.display = 'none';
     if (ledger) {
@@ -1291,11 +1970,16 @@ footer{border-top:1px solid var(--line);padding:clamp(50px,6vw,80px) 0 46px;posi
     }
     doFlash();
 
+    if (monthShown) Sfx.month();
+    if (isFinal) Sfx.finale(); else Sfx.stamp();
+
     var n = dlist.querySelectorAll('.drow:not(.is-hidden)').length;
     if (callStatus) callStatus.textContent = '已点名 ' + n + ' / ' + totalRows;
 
-    if (next.scrollIntoView) {
-      next.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'nearest' });
+    if (ledgerScroll) {
+      var to = ledgerScroll.scrollHeight;
+      if (reduce) ledgerScroll.scrollTop = to;
+      else ledgerScroll.scrollTo({ top: to, behavior: 'smooth' });
     }
 
     if (n >= totalRows) {
@@ -1306,9 +1990,27 @@ footer{border-top:1px solid var(--line);padding:clamp(50px,6vw,80px) 0 46px;posi
       }
       if (ledger) ledger.classList.add('done');
       setChip('現象 · 停止', true);
+      setTimeout(function () { Sfx.droneOff(); }, 1800);
     }
   }
   if (callBtn) callBtn.addEventListener('click', rollOnce);
+
+  /* ---------- sound toggle ---------- */
+  var sfxBtn = document.getElementById('sfxBtn');
+  if (sfxBtn) {
+    var sfxTxt = sfxBtn.querySelector('.sfx-txt');
+    function paintSfx() {
+      var on = Sfx.isOn();
+      sfxBtn.setAttribute('aria-pressed', on ? 'true' : 'false');
+      if (sfxTxt) sfxTxt.textContent = on ? '音效 開' : '音效 閉';
+    }
+    paintSfx();
+    sfxBtn.addEventListener('click', function () {
+      Sfx.setOn(!Sfx.isOn());
+      paintSfx();
+      Sfx.tick();
+    });
+  }
 
   /* ---------- eye mode: 摘下眼罩 ---------- */
   var eyeBtn = document.getElementById('eyeBtn');
@@ -1319,6 +2021,7 @@ footer{border-top:1px solid var(--line);padding:clamp(50px,6vw,80px) 0 46px;posi
       var label = eyeBtn.querySelector('.txt');
       if (label) label.textContent = on ? '義眼 · 開' : '義眼';
       doFlash();
+      Sfx.shimmer(on);
     });
   }
 })();
