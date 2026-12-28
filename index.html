@@ -1,0 +1,1327 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="color-scheme" content="dark" />
+<meta name="description" content="绫辻行人《替身 Another》——夜见山北中学三年三组，二十六年前的那件事，以及那一年多出来的一个人。" />
+<title>替身 Another ｜ 三年三组，多了一个人</title>
+<style>
+*,*::before,*::after{box-sizing:border-box}
+:root{
+  --bg:#06070a;
+  --bg-soft:#0a0c10;
+  --ink:#e9e6e0;
+  --muted:#8b9098;
+  --dim:#5c6169;
+  --red:#c1121f;
+  --red-bright:#ff3346;
+  --line:rgba(255,255,255,.075);
+  --serif:"Songti SC","Noto Serif CJK SC","Source Han Serif SC","Noto Serif JP","Yu Mincho",serif;
+  --sans:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Noto Sans SC","Microsoft YaHei",sans-serif;
+  --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;
+}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{
+  margin:0;background:var(--bg);color:var(--ink);
+  font-family:var(--sans);font-size:16px;line-height:1.85;letter-spacing:.01em;
+  overflow-x:hidden;
+}
+img,svg{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;cursor:pointer;background:none;border:0}
+::selection{background:rgba(193,18,31,.5);color:#fff}
+
+/* ---------- atmosphere layers ---------- */
+.grain{
+  position:fixed;inset:-60%;z-index:60;pointer-events:none;opacity:.055;
+  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='140' height='140'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/></filter><rect width='140' height='140' filter='url(%23n)'/></svg>");
+  animation:grainShift 9s steps(7) infinite;
+}
+@keyframes grainShift{
+  0%{transform:translate(0,0)} 15%{transform:translate(-2%,1%)} 30%{transform:translate(2%,-2%)}
+  45%{transform:translate(-1%,3%)} 60%{transform:translate(3%,1%)} 75%{transform:translate(-3%,-1%)} 100%{transform:translate(0,0)}
+}
+#dust{position:fixed;inset:0;z-index:0;pointer-events:none}
+.vignette{
+  position:fixed;inset:0;z-index:1;pointer-events:none;
+  background:radial-gradient(120% 90% at 50% 45%,transparent 45%,rgba(0,0,0,.72) 100%);
+}
+main{position:relative;z-index:3}
+
+/* ---------- topbar ---------- */
+.topbar{
+  position:fixed;inset:0 0 auto 0;z-index:50;
+  display:flex;align-items:center;justify-content:space-between;gap:16px;
+  padding:14px clamp(16px,4vw,52px);
+  border-bottom:1px solid transparent;
+  transition:background .45s,border-color .45s,backdrop-filter .45s;
+}
+.topbar.show{background:rgba(6,7,10,.82);border-bottom-color:var(--line);backdrop-filter:blur(14px)}
+.brand{font-family:var(--serif);font-size:17px;letter-spacing:.18em;white-space:nowrap}
+.brand em{font-style:normal;color:var(--red-bright)}
+.brand span{font-family:var(--mono);font-size:10px;letter-spacing:.36em;color:var(--dim);margin-left:8px}
+.topbar nav{display:flex;gap:clamp(14px,2.2vw,30px);font-size:13px;color:var(--muted)}
+.topbar nav a{position:relative;padding:4px 0;transition:color .3s}
+.topbar nav a::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:var(--red);transform:scaleX(0);transform-origin:left;transition:transform .35s}
+.topbar nav a:hover{color:var(--ink)}
+.topbar nav a:hover::after{transform:scaleX(1)}
+.chip{
+  display:inline-flex;align-items:center;gap:8px;font-family:var(--mono);font-size:10.5px;
+  letter-spacing:.2em;color:#d9a2a8;border:1px solid rgba(193,18,31,.4);
+  padding:6px 12px;border-radius:999px;white-space:nowrap;
+}
+.chip i{width:6px;height:6px;border-radius:50%;background:var(--red-bright);box-shadow:0 0 10px var(--red-bright);animation:beat 1.8s infinite}
+.chip.off{color:#8fa39f;border-color:rgba(120,160,150,.35)}
+.chip.off i{background:#5f8f83;box-shadow:none;animation:none}
+@keyframes beat{0%,100%{opacity:1}50%{opacity:.25}}
+@media(max-width:860px){.topbar nav{display:none}}
+@media(max-width:640px){
+  .brand span{display:none}
+  .chip{padding:5px 10px;letter-spacing:.16em;font-size:9.5px}
+  .brand{font-size:16px}
+}
+
+/* ---------- generic ---------- */
+.wrap{max-width:1180px;margin:0 auto;padding:0 clamp(18px,5vw,56px)}
+section{position:relative;padding:clamp(78px,9vw,132px) 0;scroll-margin-top:70px}
+.rule{border-top:1px solid var(--line)}
+.sec-head{max-width:780px;margin-bottom:clamp(34px,5vw,64px)}
+.sec-no{display:flex;align-items:center;gap:14px;font-family:var(--mono);font-size:11px;letter-spacing:.34em;color:var(--red-bright)}
+.sec-no::after{content:"";height:1px;flex:1;max-width:96px;background:linear-gradient(90deg,rgba(255,51,70,.8),transparent)}
+h2{font-family:var(--serif);font-weight:500;font-size:clamp(30px,4.4vw,50px);letter-spacing:.08em;line-height:1.25;margin:16px 0 12px}
+.h2-en{display:block;font-family:var(--mono);font-size:10.5px;font-weight:400;letter-spacing:.44em;color:var(--dim);margin-top:12px}
+.sec-lede{color:var(--muted);font-size:15px;margin:0;max-width:64ch}
+.reveal{opacity:0;transform:translateY(22px);transition:opacity .9s cubic-bezier(.2,.7,.2,1),transform .9s cubic-bezier(.2,.7,.2,1)}
+.reveal.in{opacity:1;transform:none}
+
+.btn{
+  display:inline-flex;align-items:center;gap:10px;padding:13px 26px;border-radius:2px;
+  font-size:13.5px;letter-spacing:.14em;transition:.35s;border:1px solid transparent;
+}
+.btn-primary{background:var(--red);color:#fff;box-shadow:0 18px 44px -22px rgba(193,18,31,.9)}
+.btn-primary:hover{background:#d5172a;transform:translateY(-2px);box-shadow:0 24px 50px -22px rgba(255,51,70,.85)}
+.btn-ghost{border-color:rgba(255,255,255,.18);color:var(--ink)}
+.btn-ghost:hover{border-color:var(--red-bright);color:#fff;background:rgba(193,18,31,.1)}
+
+/* ---------- hero ---------- */
+.hero{min-height:100svh;display:grid;align-items:center;padding:128px 0 72px;position:relative;overflow:hidden}
+.hero::before{
+  content:"";position:absolute;inset:0;
+  background:
+    radial-gradient(52% 48% at 76% 44%,rgba(193,18,31,.16),transparent 68%),
+    radial-gradient(60% 55% at 10% 0%,rgba(58,78,110,.13),transparent 70%),
+    linear-gradient(180deg,#080a0e 0%,#06070a 65%);
+}
+.hero::after{
+  content:"";position:absolute;left:0;right:0;bottom:0;height:220px;
+  background:linear-gradient(180deg,transparent,#06070a);pointer-events:none;
+}
+.hero .wrap{position:relative;z-index:2}
+.hero-inner{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,.88fr);gap:clamp(28px,5vw,64px);align-items:center}
+.kicker{font-family:var(--mono);font-size:11px;letter-spacing:.3em;color:var(--muted);margin:0 0 22px}
+.kicker b{color:var(--red-bright);font-weight:400}
+.title-cn{
+  display:block;font-family:var(--serif);font-weight:500;
+  font-size:clamp(76px,13.5vw,168px);line-height:.94;letter-spacing:.06em;
+  text-shadow:0 0 60px rgba(193,18,31,.28);
+  animation:titleIn 1.6s cubic-bezier(.2,.7,.2,1) both;
+}
+.title-en{
+  display:block;font-family:var(--mono);font-size:clamp(12px,1.5vw,16px);
+  letter-spacing:.62em;color:var(--red-bright);margin:20px 0 6px;
+  animation:titleIn 1.6s .12s cubic-bezier(.2,.7,.2,1) both;
+}
+@keyframes titleIn{from{opacity:0;transform:translateY(26px);filter:blur(8px)}to{opacity:1;transform:none;filter:none}}
+.tagline{font-family:var(--serif);font-size:clamp(16px,2vw,22px);letter-spacing:.12em;margin:26px 0 6px;color:#dcd8d1}
+.tagline-en{font-family:var(--serif);font-size:13px;letter-spacing:.14em;color:var(--muted);margin:0
+}
+.hero .cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:38px}
+
+.hero-eye{display:grid;place-items:center;position:relative}
+.eye-stage{position:relative;width:min(100%,430px);aspect-ratio:1;display:grid;place-items:center}
+.strap{
+  position:absolute;left:-34%;right:-34%;top:50%;height:13px;transform:rotate(-23deg);
+  background:linear-gradient(90deg,transparent,rgba(214,216,222,.1) 14%,rgba(228,230,236,.2) 50%,rgba(214,216,222,.1) 86%,transparent);
+  filter:blur(.4px);
+}
+.strap::after{
+  content:"";position:absolute;right:8%;top:50%;width:16px;height:26px;transform:translateY(-50%) rotate(8deg);
+  border:1px solid rgba(228,230,236,.22);border-radius:3px;
+}
+.eye-ring{position:absolute;inset:0;width:100%;height:100%;animation:spin 60s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.eye-svg{position:relative;width:100%;height:100%;filter:drop-shadow(0 0 46px rgba(193,18,31,.35))}
+.lid{transform-box:fill-box;transform-origin:center;transform:scaleY(0);animation:blink 8s infinite}
+@keyframes blink{0%,88%,100%{transform:scaleY(0)}91%{transform:scaleY(1)}94%{transform:scaleY(.06)}}
+.eye-scan{
+  position:absolute;width:85.5%;aspect-ratio:1;border-radius:50%;overflow:hidden;pointer-events:none;
+  background:repeating-linear-gradient(180deg,rgba(255,255,255,.035) 0 1px,transparent 1px 3px);
+  mask-image:radial-gradient(circle,#000 62%,transparent 76%);
+  -webkit-mask-image:radial-gradient(circle,#000 62%,transparent 76%);
+}
+.hero-vtext{
+  position:absolute;right:clamp(4px,2vw,30px);top:50%;transform:translateY(-50%);
+  writing-mode:vertical-rl;font-family:var(--serif);font-size:clamp(14px,1.5vw,19px);
+  letter-spacing:.5em;color:rgba(233,230,224,.06);pointer-events:none;user-select:none;
+}
+.scroll-hint{
+  position:absolute;left:50%;bottom:26px;transform:translateX(-50%);z-index:4;
+  display:flex;flex-direction:column;align-items:center;gap:10px;
+  font-family:var(--mono);font-size:9.5px;letter-spacing:.32em;color:var(--dim);
+}
+.scroll-hint span{width:1px;height:52px;background:linear-gradient(180deg,var(--red-bright),transparent);animation:down 2.4s infinite}
+@keyframes down{0%{transform:scaleY(0);transform-origin:top}45%{transform:scaleY(1);transform-origin:top}55%{transform:scaleY(1);transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+@media(max-width:880px){
+  .hero{padding-top:112px}
+  .hero-inner{grid-template-columns:1fr;gap:34px}
+  .hero-eye{order:-1}
+  .eye-stage{width:min(72vw,330px)}
+  .hero-vtext{display:none}
+  .scroll-hint{display:none}
+}
+
+/* ---------- facts strip ---------- */
+.facts{border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.facts-grid{display:grid;grid-template-columns:repeat(4,1fr)}
+.fact{padding:34px 26px;border-left:1px solid var(--line)}
+.fact:first-child{border-left:0}
+.fact b{display:block;font-family:var(--mono);font-size:clamp(26px,3.4vw,40px);font-weight:400;color:#fff;letter-spacing:-.02em;line-height:1.1}
+.fact b i{font-style:normal;color:var(--red-bright)}
+.fact span{display:block;font-size:12.5px;color:var(--muted);letter-spacing:.12em;margin-top:10px}
+@media(max-width:720px){.facts-grid{grid-template-columns:repeat(2,1fr)}.fact:nth-child(3){border-left:0}.fact:nth-child(n+3){border-top:1px solid var(--line)}}
+
+/* ---------- prologue ---------- */
+.pro-grid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:clamp(30px,5vw,70px);align-items:start}
+.prose p{margin:0 0 20px;color:#c9c6c0;font-size:16.5px;line-height:2.05}
+.prose p:last-child{margin-bottom:0}
+.opener{display:flow-root}
+.opener .drop{
+  float:left;font-family:var(--serif);font-weight:500;font-size:5.1em;line-height:.8;
+  color:var(--red-bright);margin:8px 18px 0 0;letter-spacing:-.02em;
+  text-shadow:0 0 46px rgba(255,51,70,.5);
+}
+.prose strong{color:#fff;font-weight:500}
+.prose em{font-style:normal;color:var(--red-bright);white-space:nowrap}
+
+/* graduation photo */
+.photo{margin:0}
+.photo-inner{
+  position:relative;padding:22px 20px 16px;border:1px solid var(--line);
+  background:linear-gradient(160deg,#161a20 0%,#0c0e12 60%,#08090c 100%);
+  box-shadow:0 40px 80px -40px #000,inset 0 0 90px rgba(0,0,0,.75);
+}
+.photo-inner::after{
+  content:"";position:absolute;inset:0;pointer-events:none;
+  background:radial-gradient(120% 110% at 50% 40%,transparent 40%,rgba(0,0,0,.6) 100%),
+             repeating-linear-gradient(180deg,rgba(255,255,255,.018) 0 1px,transparent 1px 3px);
+}
+.photo-meta{display:flex;justify-content:space-between;font-family:var(--mono);font-size:9px;letter-spacing:.18em;color:#4a4f57;margin-bottom:16px}
+.photo-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:14px 4px}
+.fig{position:relative;height:46px}
+.fig .head{position:absolute;left:50%;top:2px;width:8px;height:8px;margin-left:-4px;border-radius:50%;background:#3a4049;transition:background .8s,box-shadow .8s}
+.fig .body{position:absolute;left:50%;bottom:0;width:19px;height:21px;margin-left:-9.5px;border-radius:9px 9px 4px 4px;background:#2e343d;transition:background .8s}
+.fig .ring{position:absolute;inset:-7px -4px -3px;border:1px dashed rgba(193,18,31,.75);border-radius:5px;opacity:0;transition:opacity .8s}
+.fig.ghost .head{background:#dfe3ea;box-shadow:0 0 16px rgba(223,227,234,.45)}
+.fig.ghost .body{background:#bcc3ce}
+.fig.ghost .ring{opacity:1;animation:ringPulse 2.8s ease-in-out infinite}
+@keyframes ringPulse{0%,100%{opacity:.25}50%{opacity:.95}}
+.photo figcaption{margin-top:18px;font-size:13px;color:var(--muted);display:flex;gap:10px;align-items:baseline}
+.photo figcaption b{color:var(--red-bright);font-weight:500;flex:0 0 auto;white-space:nowrap}
+@media(max-width:880px){.pro-grid{grid-template-columns:1fr}}
+
+/* ---------- rules ---------- */
+.rules-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border:1px solid var(--line)}
+.rule-card{background:var(--bg-soft);padding:clamp(24px,2.6vw,36px);position:relative;transition:background .45s}
+.rule-card::after{content:"";position:absolute;left:0;right:0;top:0;height:2px;background:var(--red);transform:scaleX(0);transform-origin:left;transition:transform .6s}
+.rule-card:hover{background:#0d1015}
+.rule-card:hover::after{transform:scaleX(1)}
+.rule-no{font-family:var(--mono);font-size:10.5px;letter-spacing:.3em;color:var(--dim)}
+.rule-card h3{font-family:var(--serif);font-weight:500;font-size:clamp(22px,2.3vw,30px);letter-spacing:.1em;margin:14px 0 6px}
+.rule-jp{font-family:var(--mono);font-size:10px;letter-spacing:.28em;color:var(--red-bright);margin:0 0 18px}
+.rule-card p{margin:0;color:var(--muted);font-size:14.5px;line-height:1.95}
+.rules-note{
+  margin:clamp(26px,3vw,40px) 0 0;padding:20px 26px;border-left:2px solid var(--red);
+  background:linear-gradient(90deg,rgba(193,18,31,.09),transparent 70%);
+  font-family:var(--serif);font-size:clamp(15px,1.7vw,19px);letter-spacing:.08em;color:#ddd9d2;
+}
+@media(max-width:820px){.rules-grid{grid-template-columns:1fr}}
+
+/* ---------- people ---------- */
+.people{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border:1px solid var(--line)}
+.person{background:var(--bg-soft);padding:28px 26px 26px;position:relative;overflow:hidden;transition:background .45s}
+.person::before{content:"";position:absolute;left:0;top:0;bottom:0;width:2px;background:var(--red-bright);transform:scaleY(0);transform-origin:top;transition:transform .5s}
+.person:hover{background:#0e1116}
+.person:hover::before{transform:scaleY(1)}
+.person-no{font-family:var(--mono);font-size:10px;letter-spacing:.28em;color:var(--dim)}
+.person-jp{font-family:var(--serif);font-size:13px;letter-spacing:.22em;color:var(--muted);margin:16px 0 2px}
+.person h3{font-family:var(--serif);font-weight:500;font-size:clamp(22px,2vw,27px);letter-spacing:.12em;margin:0}
+.person-role{display:inline-block;margin:12px 0 16px;font-size:11.5px;letter-spacing:.16em;color:var(--red-bright);border:1px solid rgba(193,18,31,.35);padding:3px 10px;border-radius:2px}
+.person p{margin:0;font-size:14px;color:var(--muted);line-height:1.95}
+.person-cv{margin-top:18px;font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;color:#4e535b}
+@media(max-width:900px){.people{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:620px){.people{grid-template-columns:1fr}}
+
+/* ---------- the dead one / game ---------- */
+.dead{background:linear-gradient(180deg,transparent,rgba(193,18,31,.05) 40%,transparent)}
+.dead-shell{position:relative}
+.gate{
+  position:absolute;inset:0;z-index:5;display:grid;place-items:center;text-align:center;
+  background:rgba(6,7,10,.42);backdrop-filter:blur(12px);border:1px solid var(--line);
+  transition:opacity .7s,visibility .7s;
+}
+.gate-k{font-family:var(--mono);font-size:10px;letter-spacing:.5em;color:var(--red-bright);margin:0 0 18px}
+.gate h3{font-family:var(--serif);font-weight:500;font-size:clamp(22px,2.6vw,32px);letter-spacing:.12em;margin:0 0 12px}
+.gate p{margin:0 0 28px;color:var(--muted);font-size:14px}
+.gate-inner{padding:40px 26px}
+.dead.open .gate{opacity:0;visibility:hidden;pointer-events:none}
+.dead-lock{
+  max-height:610px;overflow:hidden;
+  -webkit-mask-image:linear-gradient(180deg,#000 52%,rgba(0,0,0,.35) 88%,transparent 99%);
+  mask-image:linear-gradient(180deg,#000 52%,rgba(0,0,0,.35) 88%,transparent 99%);
+}
+.dead.open .dead-lock{max-height:none;overflow:visible;-webkit-mask-image:none;mask-image:none}
+.dead-body{opacity:.5;filter:blur(9px);pointer-events:none;user-select:none;transition:opacity .8s,filter .8s}
+.dead.open .dead-body{opacity:1;filter:none;pointer-events:auto;user-select:auto}
+
+.hunt{border:1px solid var(--line);background:var(--bg-soft);padding:clamp(24px,3vw,42px)}
+.hunt-q{font-family:var(--serif);font-size:clamp(19px,2.4vw,27px);letter-spacing:.08em;margin:0 0 8px}
+.hunt-note{margin:0 0 26px;color:var(--muted);font-size:13.5px}
+.suspects{display:grid;grid-template-columns:repeat(auto-fill,minmax(138px,1fr));gap:10px}
+.suspect{
+  padding:15px 10px;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.015);
+  font-family:var(--serif);font-size:16.5px;line-height:1.5;letter-spacing:.1em;
+  transition:.3s;position:relative;overflow:hidden;
+}
+.suspect:hover:not(:disabled){border-color:var(--red-bright);color:#fff;background:rgba(193,18,31,.12);transform:translateY(-2px)}
+.suspect:disabled{cursor:default}
+.suspect.wrong{color:#5b6068;border-color:rgba(255,255,255,.06);text-decoration:line-through;animation:shake .5s;background:rgba(193,18,31,.05)}
+.suspect.right{border-color:var(--red-bright);color:#fff;background:rgba(193,18,31,.28);box-shadow:0 0 40px -12px rgba(255,51,70,.8);animation:solvedPulse 1.6s ease-in-out infinite}
+.suspect.right::after{content:"死者";position:absolute;top:6px;right:8px;font-family:var(--mono);font-size:9px;letter-spacing:.2em;color:#ffb3bb}
+@keyframes shake{0%,100%{transform:translateX(0)}20%{transform:translateX(-6px)}40%{transform:translateX(5px)}60%{transform:translateX(-4px)}80%{transform:translateX(3px)}}
+@keyframes solvedPulse{0%,100%{box-shadow:0 0 30px -14px rgba(255,51,70,.7)}50%{box-shadow:0 0 54px -8px rgba(255,51,70,1)}}
+.hunt-foot{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px;margin-top:24px;padding-top:20px;border-top:1px solid var(--line)}
+.hunt-status{margin:0;font-family:var(--mono);font-size:11.5px;letter-spacing:.16em;color:var(--dim)}
+.hunt-status.bad{color:#d98a91}
+.link-btn{font-size:12.5px;color:var(--muted);border-bottom:1px dashed rgba(255,255,255,.2);padding-bottom:3px;transition:.3s}
+.link-btn:hover{color:var(--red-bright);border-color:var(--red-bright)}
+
+.truth{display:none;position:relative;margin-top:clamp(26px,3vw,40px);padding:clamp(26px,3.2vw,46px);border:1px solid rgba(193,18,31,.4);background:linear-gradient(150deg,rgba(193,18,31,.14),rgba(10,12,16,.9) 55%)}
+.dead.solved .truth{display:block;animation:truthIn 1.1s cubic-bezier(.2,.7,.2,1) both}
+@keyframes truthIn{from{opacity:0;transform:translateY(20px);filter:blur(6px)}to{opacity:1;transform:none;filter:none}}
+.truth-k{font-family:var(--mono);font-size:10px;letter-spacing:.5em;color:var(--red-bright);margin:0 0 16px}
+.truth h3{font-family:var(--serif);font-weight:500;font-size:clamp(23px,3vw,36px);letter-spacing:.06em;margin:0 0 18px;line-height:1.45}
+.truth h3 strong{color:var(--red-bright);font-weight:500;text-shadow:0 0 34px rgba(255,51,70,.55)}
+.truth p{margin:0 0 14px;color:#c8c5bf;font-size:15.5px;line-height:2}
+.truth p:last-child{margin-bottom:0}
+.truth .sig{margin-top:24px;font-family:var(--serif);font-size:14px;letter-spacing:.16em;color:var(--muted);border-top:1px solid var(--line);padding-top:18px}
+.flash{position:fixed;inset:0;z-index:70;pointer-events:none;opacity:0;background:radial-gradient(circle at 50% 50%,rgba(193,18,31,.3),transparent 68%)}
+.flash.on{animation:flashOn .6s ease-out}
+@keyframes flashOn{0%{opacity:0}18%{opacity:1}100%{opacity:0}}
+
+
+/* ---------- topbar right / eye toggle ---------- */
+.topbar-right{display:flex;align-items:center;gap:10px}
+.eye-btn{display:inline-flex;align-items:center;gap:8px;padding:6px 12px;border:1px solid rgba(255,255,255,.16);
+  border-radius:999px;font-family:var(--mono);font-size:9.5px;letter-spacing:.18em;color:var(--muted);transition:.35s;white-space:nowrap}
+.eye-btn:hover{color:#fff;border-color:rgba(255,51,70,.75)}
+.eye-btn .dot{width:9px;height:9px;border-radius:50%;flex:0 0 auto;transition:.35s;
+  background:radial-gradient(circle at 50% 50%,#ff5a68 0 30%,#8c0f1e 48%,#14161b 80%);box-shadow:0 0 10px rgba(255,51,70,.55)}
+body.eye .eye-btn{color:#fff;border-color:#ff3346;background:rgba(193,18,31,.18);box-shadow:0 0 30px -10px rgba(255,51,70,.95)}
+body.eye .eye-btn .dot{box-shadow:0 0 18px 3px rgba(255,51,70,.95)}
+@media(max-width:640px){.eye-btn{padding:5px 9px}.eye-btn .txt{display:none}}
+
+/* ---------- eye mode ---------- */
+.eye-view{position:fixed;inset:0;z-index:61;pointer-events:none;opacity:0;transition:opacity 1s ease;
+  background:radial-gradient(78% 66% at 50% 40%,rgba(150,16,28,.44),rgba(40,4,10,.5) 60%,rgba(8,2,4,.58) 100%);
+  mix-blend-mode:screen}
+body.eye .eye-view{opacity:1}
+body.eye main{filter:saturate(1.06) contrast(1.04)}
+.only-eye,.only-eye.only-eye{display:none}
+body.eye .only-eye.only-eye{display:revert;animation:eyeReveal .9s both}
+@keyframes eyeReveal{from{opacity:0;filter:blur(7px)}to{opacity:1;filter:none}}
+.person-stamp{position:absolute;right:16px;top:16px;padding:2px 9px;border:1px solid rgba(255,51,70,.75);color:#ff4a5a;
+  font-family:var(--serif);font-size:13px;letter-spacing:.2em;transform:rotate(-9deg);background:rgba(193,18,31,.14);
+  box-shadow:0 0 26px -10px rgba(255,51,70,.95);white-space:nowrap}
+.person-stamp.soft{border-color:rgba(150,190,200,.45);color:#a9c4cd;background:rgba(120,160,180,.08);box-shadow:none}
+.rules-eye{margin:14px 0 0;padding:16px 22px;border-left:2px solid rgba(255,51,70,.8);
+  background:linear-gradient(90deg,rgba(193,18,31,.14),transparent 72%);
+  font-family:var(--serif);font-size:15px;letter-spacing:.06em;color:#f0d7d9}
+.figcaption-eye{color:#ff6b79;margin-left:2px}
+body.eye .fig.ghost .head{box-shadow:0 0 26px rgba(255,51,70,.95);background:#ffdfe1}
+body.eye .fig.ghost .body{background:#e8b9bd}
+body.eye .fig.ghost .ring{border-color:rgba(255,51,70,.95)}
+
+/* ---------- roll call ledger ---------- */
+.ledger{position:relative;border:1px solid var(--line);background:linear-gradient(180deg,#0b0d11 0%,#08090c 100%);box-shadow:0 40px 90px -60px #000}
+.ledger-top{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:15px 22px;border-bottom:1px solid var(--line);
+  font-family:var(--mono);font-size:9.5px;letter-spacing:.2em;color:var(--dim)}
+.ledger-top .lg-title{font-family:var(--serif);font-size:13px;letter-spacing:.34em;color:var(--muted)}
+.ledger-intro{margin:0;padding:46px 22px 42px;color:var(--muted);font-size:14px;line-height:2}
+.ledger-intro b{display:block;font-family:var(--mono);font-weight:400;font-size:54px;line-height:1;letter-spacing:-.03em;color:#e9e6e0;margin-bottom:16px}
+.ledger-intro b i{font-style:normal;font-size:11px;letter-spacing:.3em;color:var(--red-bright);margin-left:12px}
+.dlist{list-style:none;margin:0;padding:0}
+.dlist>li.is-hidden{display:none}
+.dmon{display:flex;align-items:baseline;gap:14px;padding:24px 22px 10px;font-family:var(--serif);font-size:15px;letter-spacing:.3em;color:var(--red-bright)}
+.dmon b{font-weight:500}
+.dmon span{font-family:var(--mono);font-size:9px;letter-spacing:.22em;color:var(--dim)}
+.dmon::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,rgba(193,18,31,.45),transparent)}
+.dmon.in{animation:fadeUp .6s both}
+.drow{position:relative;display:grid;grid-template-columns:minmax(0,1fr) 76px;gap:16px;align-items:center;
+  padding:18px 22px;border-top:1px solid var(--line);overflow:hidden}
+.drow.in .drow-main{animation:fadeUp .55s both}
+.drow-name{display:block;font-family:var(--serif);font-size:19px;letter-spacing:.1em;color:#eeece7}
+.drow-name em{font-style:normal;font-family:var(--mono);font-size:9.5px;letter-spacing:.14em;color:var(--dim);margin-left:10px}
+.drow-tag{display:inline-block;margin-left:10px;font-family:var(--mono);font-size:9px;letter-spacing:.18em;color:var(--red-bright);
+  border:1px solid rgba(255,51,70,.45);padding:1px 6px;vertical-align:2px}
+.drow-cause{display:block;margin-top:6px;font-size:13.5px;line-height:1.85;color:var(--muted)}
+.drow::before{content:"";position:absolute;right:10px;top:50%;width:150px;height:150px;border-radius:50%;pointer-events:none;
+  opacity:0;transform:translateY(-50%) scale(.4);filter:blur(12px);transition:opacity .7s,transform .9s;
+  background:radial-gradient(circle,rgba(193,18,31,.5),rgba(193,18,31,.13) 45%,transparent 70%)}
+.drow.in::before{opacity:.95;transform:translateY(-50%) scale(1.35)}
+.drow.final{border-top-color:rgba(255,51,70,.32);background:linear-gradient(90deg,rgba(193,18,31,.1),transparent 75%)}
+.stamp{justify-self:end;width:62px;height:62px;border-radius:50%;display:grid;place-items:center;border:2px solid rgba(193,18,31,.85);
+  color:#ff4a5a;font-family:var(--serif);font-size:25px;box-shadow:inset 0 0 0 1px rgba(193,18,31,.3),0 0 26px -10px rgba(255,51,70,.9);
+  opacity:0;transform:rotate(-14deg) scale(2.2)}
+.drow.in .stamp{animation:stampIn .5s cubic-bezier(.2,.9,.25,1) both}
+.drow.final .stamp{border-color:#ff3346;color:#fff;background:rgba(193,18,31,.35)}
+@keyframes stampIn{0%{opacity:0;transform:rotate(-26deg) scale(2.5)}55%{opacity:1;transform:rotate(-10deg) scale(.92)}100%{opacity:1;transform:rotate(-13deg) scale(1)}}
+@keyframes fadeUp{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.ledger.shake{animation:ledgerShake .45s}
+@keyframes ledgerShake{0%,100%{transform:translate(0,0)}20%{transform:translate(-3px,1px)}40%{transform:translate(2px,-1px)}60%{transform:translate(-2px,0)}80%{transform:translate(1px,1px)}}
+.ledger-foot{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px;padding:20px 22px;border-top:1px solid var(--line)}
+.call-status{margin:0;font-family:var(--mono);font-size:11px;letter-spacing:.16em;color:var(--dim)}
+.call-status.hot{color:#ff6b79}
+.ledger.done{border-color:rgba(255,51,70,.35);box-shadow:0 0 120px -60px rgba(255,51,70,.9)}
+.ledger-note{margin:18px 0 0;font-size:12px;color:var(--dim);line-height:1.9}
+#callBtn[disabled]{opacity:.45;cursor:default;transform:none;box-shadow:none}
+@media(max-width:600px){
+  .drow{grid-template-columns:minmax(0,1fr) 54px;padding:16px;gap:10px}
+  .stamp{width:47px;height:47px;font-size:19px;border-width:1.5px}
+  .dmon,.ledger-top,.ledger-foot,.ledger-intro{padding-left:16px;padding-right:16px}
+  .ledger-intro b{font-size:44px}
+  .rules-eye{padding:14px 16px;font-size:14px}
+}
+
+/* ---------- quotes ---------- */
+.quotes{display:grid;gap:1px;background:var(--line);border:1px solid var(--line)}
+.quote{margin:0;padding:clamp(28px,3.4vw,48px);background:var(--bg-soft);position:relative;overflow:hidden}
+.quote::before{
+  content:"";position:absolute;left:0;top:0;bottom:0;width:2px;
+  background:linear-gradient(180deg,var(--red-bright),rgba(193,18,31,0) 74%);
+}
+.quote blockquote{margin:0;position:relative;font-family:var(--serif);font-size:clamp(18px,2.2vw,28px);letter-spacing:.08em;line-height:1.75;color:#e4e1db}
+.quote .q-jp{display:block;font-size:.9em;color:#cfccc6}
+.quote .q-cn{display:block;margin-top:12px}
+.quote .nb{white-space:nowrap}
+.quote cite{display:block;margin-top:16px;font-style:normal;font-family:var(--mono);font-size:10.5px;letter-spacing:.22em;color:var(--dim)}
+
+/* ---------- works / timeline ---------- */
+.works-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(30px,4vw,64px)}
+.tl{list-style:none;margin:0;padding:0 0 0 26px;border-left:1px solid var(--line)}
+.tl li{position:relative;padding:0 0 30px 6px}
+.tl li:last-child{padding-bottom:0}
+.tl li::before{content:"";position:absolute;left:-32px;top:9px;width:9px;height:9px;border-radius:50%;background:var(--bg);border:1px solid var(--red-bright);box-shadow:0 0 14px rgba(255,51,70,.55)}
+.tl time{display:block;font-family:var(--mono);font-size:10.5px;letter-spacing:.24em;color:var(--red-bright);margin-bottom:4px}
+.tl b{display:block;font-family:var(--serif);font-weight:500;font-size:17px;letter-spacing:.1em;margin-bottom:2px}
+.tl p{margin:0;font-size:13.5px;color:var(--muted);line-height:1.9}
+.media{display:grid;gap:1px;background:var(--line);border:1px solid var(--line)}
+.media-row{background:var(--bg-soft);display:grid;grid-template-columns:96px 1fr;gap:18px;padding:20px 22px}
+.media-row dt{font-family:var(--mono);font-size:10.5px;letter-spacing:.2em;color:var(--red-bright);padding-top:5px}
+.media-row dd{margin:0;font-size:14px;color:#c6c3bd;line-height:1.9}
+.media-row dd small{display:block;color:var(--dim);font-size:12px;margin-top:4px;letter-spacing:.04em}
+.staffline{margin-top:26px;font-size:12.5px;color:var(--dim);line-height:2}
+@media(max-width:880px){.works-grid{grid-template-columns:1fr}}
+@media(max-width:520px){.media-row{grid-template-columns:1fr;gap:6px}}
+
+/* ---------- footer ---------- */
+footer{border-top:1px solid var(--line);padding:clamp(50px,6vw,80px) 0 46px;position:relative;z-index:3}
+.foot-jp{font-family:var(--serif);font-size:clamp(19px,2.6vw,32px);letter-spacing:.16em;color:#2f333a;margin:0 0 26px;line-height:1.6}
+.foot-row{display:flex;flex-wrap:wrap;justify-content:space-between;gap:18px;font-size:12px;color:var(--dim);line-height:2}
+.foot-row a{border-bottom:1px solid rgba(255,255,255,.12)}
+.foot-row a:hover{color:var(--ink)}
+.to-top{font-family:var(--mono);font-size:10.5px;letter-spacing:.24em;color:var(--muted)}
+
+@media(max-width:640px){
+  .h2-en{letter-spacing:.24em}
+  .quote{padding:26px 22px}
+  .hunt{padding:22px 18px}
+  .truth{padding:26px 20px}
+}
+@media(prefers-reduced-motion:reduce){
+  *{animation-duration:.001s!important;animation-iteration-count:1!important;transition-duration:.001s!important}
+  html{scroll-behavior:auto}
+  .reveal{opacity:1;transform:none}
+}
+</style>
+</head>
+<body>
+<div class="grain" aria-hidden="true"></div>
+<canvas id="dust" aria-hidden="true"></canvas>
+<div class="vignette" aria-hidden="true"></div>
+<div class="flash" id="flash" aria-hidden="true"></div>
+<div class="eye-view" aria-hidden="true"></div>
+
+<header class="topbar" id="topbar">
+  <a class="brand" href="#top">替身 <em>Another</em><span>1998 / 三年三組</span></a>
+  <nav>
+    <a href="#prologue">序章</a>
+    <a href="#rules">三条规则</a>
+    <a href="#people">人物</a>
+    <a href="#dead">死者</a>
+    <a href="#roll">点名</a>
+    <a href="#quotes">摘录</a>
+    <a href="#works">作品</a>
+  </nav>
+  <div class="topbar-right">
+    <span class="chip" id="chip"><i></i>現象 · 發生中</span>
+    <button class="eye-btn" id="eyeBtn" aria-pressed="false" title="摘下眼罩：义眼视角，会看见不该看见的东西（含剧透）">
+      <span class="dot"></span><span class="txt">義眼</span>
+    </button>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- ================= HERO ================= -->
+  <section class="hero" aria-label="首屏">
+    <p class="hero-vtext" aria-hidden="true">この教室には、いない人がいる</p>
+    <div class="wrap">
+      <div class="hero-inner">
+        <div class="hero-copy">
+          <p class="kicker">夜見山市 <b>·</b> 夜見北中学校 <b>·</b> 三年三組</p>
+          <h1 style="margin:0">
+            <span class="title-cn">替身</span>
+            <span class="title-en">ANOTHER</span>
+          </h1>
+          <p class="tagline">这个班上，有一个不存在的人。</p>
+          <p class="tagline-en">1998年春天，转学生榊原恒一在太平间的走廊上，遇见了一个左眼蒙着眼罩的少女。</p>
+          <div class="cta">
+            <a class="btn btn-primary" href="#prologue">进入三年三组</a>
+            <button class="btn btn-ghost" id="heroSpoiler">摘下眼罩 · 看真相</button>
+          </div>
+        </div>
+
+        <div class="hero-eye" aria-hidden="true">
+          <div class="eye-stage">
+            <div class="strap"></div>
+            <svg class="eye-ring" viewBox="0 0 400 400">
+              <circle cx="200" cy="200" r="192" fill="none" stroke="rgba(193,18,31,.16)" stroke-width="1"/>
+              <circle cx="200" cy="200" r="184" fill="none" stroke="rgba(255,255,255,.09)" stroke-width="1" stroke-dasharray="2 12"/>
+            </svg>
+            <svg class="eye-svg" id="eyeSvg" viewBox="0 0 400 400">
+              <defs>
+                <clipPath id="eyeClip"><path d="M50 200 Q200 92 350 200 Q200 308 50 200 Z"/></clipPath>
+                <clipPath id="irisClip"><circle cx="200" cy="200" r="68"/></clipPath>
+                <radialGradient id="irisGrad" cx="50%" cy="46%" r="60%">
+                  <stop offset="0%" stop-color="#ff8b8b"/>
+                  <stop offset="34%" stop-color="#e0203a"/>
+                  <stop offset="66%" stop-color="#8c0f1e"/>
+                  <stop offset="100%" stop-color="#2a0408"/>
+                </radialGradient>
+                <filter id="soft"><feGaussianBlur stdDeviation="26"/></filter>
+              </defs>
+
+              <circle cx="200" cy="200" r="172" fill="#07080b" stroke="rgba(255,255,255,.09)"/>
+              <circle cx="200" cy="200" r="172" fill="none" stroke="rgba(193,18,31,.35)" stroke-width="1" stroke-dasharray="1 7" opacity=".7"/>
+
+              <g clip-path="url(#eyeClip)">
+                <rect x="30" y="70" width="340" height="260" fill="#12151b"/>
+                <circle cx="200" cy="200" r="132" fill="rgba(193,18,31,.32)" filter="url(#soft)"/>
+                <g id="iris">
+                  <circle cx="200" cy="200" r="68" fill="url(#irisGrad)"/>
+                  <g clip-path="url(#irisClip)" id="irisFibers"></g>
+                  <circle cx="200" cy="200" r="68" fill="none" stroke="rgba(255,255,255,.16)"/>
+                  <circle cx="200" cy="200" r="30" fill="#05060a"/>
+                  <circle cx="200" cy="200" r="30" fill="none" stroke="rgba(255,120,130,.35)"/>
+                  <circle cx="219" cy="181" r="10" fill="rgba(255,255,255,.55)"/>
+                  <circle cx="186" cy="216" r="4" fill="rgba(255,255,255,.22)"/>
+                </g>
+                <rect class="lid" x="30" y="70" width="340" height="260" fill="#07080b"/>
+              </g>
+              <path d="M50 200 Q200 92 350 200 Q200 308 50 200 Z" fill="none" stroke="rgba(255,255,255,.18)" stroke-width="2"/>
+              <path d="M78 148 Q200 80 322 148" fill="none" stroke="rgba(255,255,255,.10)" stroke-width="1.5"/>
+            </svg>
+            <div class="eye-scan"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="scroll-hint" aria-hidden="true"><span></span>SCROLL</div>
+  </section>
+
+  <!-- ================= FACTS ================= -->
+  <div class="facts">
+    <div class="wrap" style="padding:0">
+      <div class="facts-grid">
+        <div class="fact"><b>1998</b><span>故事发生的年份</span></div>
+        <div class="fact"><b>26<i>年</i></b><span>那件事，就发生在二十六年前</span></div>
+        <div class="fact"><b>12<i>话</i></b><span>TV 动画，另有第 0 话 OVA</span></div>
+        <div class="fact"><b>1<i>人</i></b><span>每年，教室里会多出一个人</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= PROLOGUE ================= -->
+  <section id="prologue">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <p class="sec-no">01 — PROLOGUE</p>
+        <h2>二十六年前的事<span class="h2-en">A CLASS THAT REFUSED TO SAY GOODBYE</span></h2>
+        <p class="sec-lede">一切的开始，不是因为恶意，而是因为太舍不得。</p>
+      </div>
+
+      <div class="pro-grid">
+        <div class="prose reveal">
+          <p class="opener"><span class="drop">26</span>年前，夜见山北中学三年三组，有一个很受欢迎的学生。成绩好，人缘好，谁都喜欢他。</p>
+          <p>他在某一天突然死去了。</p>
+          <p>没有人愿意接受这件事。于是全班——连同老师——一起演了一场戏：<strong>他还活着，他还坐在我们中间</strong>。</p>
+          <p>上课时，有人朝那张空桌子打招呼；点名时，有人替他答“到”；毕业典礼那天，大家还特意给他留了一个座位。</p>
+          <p>直到毕业照洗出来的那一天。</p>
+          <p>那个座位没有空着。照片上站着一个脸色惨白的人，笑得很淡。<em>——他本该死去的。</em></p>
+          <p>从第二年开始，三年三组成了一个离死亡很近的教室。</p>
+        </div>
+
+        <figure class="photo reveal">
+          <div class="photo-inner">
+            <div class="photo-meta"><span>夜見山北中学校</span><span>三年三組 卒業記念</span><span>1973.3</span></div>
+            <div class="photo-grid" id="photoGrid"></div>
+          </div>
+          <figcaption><b>毕业照</b><span>洗出来的时候，多了一个人。名册上没有他的名字。<span class="only-eye figcaption-eye">义眼所见：这个人，已经不在人世了。</span></span></figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= RULES ================= -->
+  <section id="rules" class="rule">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <p class="sec-no">02 — RULES</p>
+        <h2>三条规则<span class="h2-en">PHENOMENON / THE DEAD ONE / COUNTERMEASURE</span></h2>
+        <p class="sec-lede">想在这间教室里活下去，你只需要知道三件事。</p>
+      </div>
+
+      <div class="rules-grid">
+        <article class="rule-card reveal">
+          <p class="rule-no">RULE 01</p>
+          <h3>现象</h3>
+          <p class="rule-jp">PHENOMENON</p>
+          <p>从 1973 年起，三年三组的师生，以及他们二等以内的亲属，被卷进一连串说不清缘由的事故里。每个月，至少死一个人。</p>
+        </article>
+        <article class="rule-card reveal">
+          <p class="rule-no">RULE 02</p>
+          <h3>死者</h3>
+          <p class="rule-jp">THE DEAD ONE</p>
+          <p>每一年，都会有一个早已死去的人悄悄混进三年三组。他可能是学生，也可能是老师。所有人的记忆都被改写：没人记得他死过——连他自己也不记得。</p>
+        </article>
+        <article class="rule-card reveal">
+          <p class="rule-no">RULE 03</p>
+          <h3>对策</h3>
+          <p class="rule-jp">COUNTERMEASURE</p>
+          <p>为了让教室里的“人数”回到正轨，全班会把一名同学当作“不存在的人”，谁都不理他，当他没坐在这里。1998 年，被选中的那个女孩叫见崎鸣。</p>
+        </article>
+      </div>
+
+      <p class="rules-note reveal">“灾厄”并不是每年都会发生。发生的那一年，被称为『有事的一年』。</p>
+      <p class="rules-eye only-eye">义眼所见：1998 年，那个“多余的人”，是三年三组的副班主任——每天站在讲台上点名的那一位。</p>
+    </div>
+  </section>
+
+  <!-- ================= PEOPLE ================= -->
+  <section id="people" class="rule">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <p class="sec-no">03 — PERSONS</p>
+        <h2>三年三组的人们<span class="h2-en">TWENTY-SOMETHING SEATS, ONE EXTRA NAME</span></h2>
+        <p class="sec-lede">1998 年，夜见山北中学三年三组。教室里坐着二十几个人，名册上却多出一个名字。</p>
+      </div>
+
+      <div class="people">
+        <article class="person reveal">
+          <p class="person-no">01</p>
+          <p class="person-jp">さかきばら こういち</p>
+          <h3>榊原恒一</h3>
+          <span class="person-role">转学生</span>
+          <p>从东京转来夜见山市的少年。开学前因为气胸住进市立医院，在通往太平间的走廊上，遇见了一个抱着人偶、左眼蒙着眼罩的少女。</p>
+          <p class="person-cv">CV 阿部敦</p>
+        </article>
+
+        <article class="person reveal">
+          <p class="person-no">02</p>
+          <p class="person-jp">みさき めい</p>
+          <h3>见崎鸣</h3>
+          <span class="person-role">被无视的人</span>
+          <span class="person-stamp soft only-eye">義眼</span>
+          <p>坐在教室最后一排，独自画画的少女。原姓藤冈，四岁时摘除了左眼，装上母亲为她制作的人偶义眼。这一年，全班把她当作“不存在的人”。</p>
+          <p class="person-cv">CV 高森奈津美</p>
+        </article>
+
+        <article class="person reveal">
+          <p class="person-no">03</p>
+          <p class="person-jp">れいこ</p>
+          <h3>怜子</h3>
+          <span class="person-role">恒一的阿姨</span>
+          <span class="person-stamp only-eye">死者</span>
+          <p>恒一在夜见山市寄住的那一家，那位温柔、爱喝酒的阿姨。在这座小城里，她是恒一最亲近的大人。</p>
+          <p class="person-cv">CV 榊原奈绪子</p>
+        </article>
+
+        <article class="person reveal">
+          <p class="person-no">04</p>
+          <p class="person-jp">あかざわ いずみ</p>
+          <h3>赤泽泉美</h3>
+          <span class="person-role">班里的对策负责人</span>
+          <p>冷静、果断，也最早被恐惧压垮的人。她拼命想让全班活下去，哪怕要用最残酷的方式。</p>
+          <p class="person-cv">CV 米泽円</p>
+        </article>
+
+        <article class="person reveal">
+          <p class="person-no">05</p>
+          <p class="person-jp">てしがわら なおや</p>
+          <h3>勅使河原直哉</h3>
+          <span class="person-role">恒一的朋友</span>
+          <p>一头惹眼发型的热血少年，班里少有的、愿意把怀疑说出口的人。</p>
+          <p class="person-cv">CV 前野智昭</p>
+        </article>
+
+        <article class="person reveal">
+          <p class="person-no">06</p>
+          <p class="person-jp">さくらぎ ゆかり</p>
+          <h3>樱木由加利</h3>
+          <span class="person-role">班长</span>
+          <p>三年三组的班长。故事开始之后，第一个死去的人。</p>
+          <p class="person-cv">CV 野中蓝</p>
+        </article>
+
+        <article class="person reveal">
+          <p class="person-no">07</p>
+          <p class="person-jp">もちづき ゆうや</p>
+          <h3>望月优矢</h3>
+          <span class="person-role">同班同学</span>
+          <p>安静的学生，与见崎鸣之间有着不为人知的联系，也是少数肯接近她的人。</p>
+          <p class="person-cv">CV 山本和臣</p>
+        </article>
+
+        <article class="person reveal">
+          <p class="person-no">08</p>
+          <p class="person-jp">ちびき たつじ</p>
+          <h3>千曳辰治</h3>
+          <span class="person-role">图书室管理员</span>
+          <p>夜见山北中学图书室的管理员。二十六年来关于“灾厄”的记录，都藏在他看守的那排书架后面。</p>
+          <p class="person-cv">CV 平田广明</p>
+        </article>
+
+        <article class="person reveal">
+          <p class="person-no">09</p>
+          <p class="person-jp">くぼでら しょうじ</p>
+          <h3>久保寺绍二</h3>
+          <span class="person-role">班主任</span>
+          <p>三年三组的班主任。在一次次无法解释的死亡面前，他的精神被一点一点压垮。</p>
+          <p class="person-cv">CV 三户耕三</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= THE DEAD ONE ================= -->
+  <section id="dead" class="dead">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <p class="sec-no">04 — THE DEAD ONE</p>
+        <h2>谁是“死者”<span class="h2-en">FIND THE EXTRA PERSON</span></h2>
+        <p class="sec-lede">1998 年，三年三组里混进了一个早就死掉的人。找出他——这是这部作品留给观众的那道题。</p>
+      </div>
+
+      <div class="dead-shell">
+        <div class="gate" id="gate">
+          <div class="gate-inner">
+            <p class="gate-k">WARNING · SPOILER</p>
+            <h3>以下内容含核心剧透</h3>
+            <p>小说与动画结局的关键答案，就在这层眼罩底下。</p>
+            <button class="btn btn-primary" id="gateBtn">摘下眼罩</button>
+          </div>
+        </div>
+
+        <div class="dead-lock" id="deadLock">
+        <div class="dead-body" id="deadBody" inert>
+          <div class="hunt">
+            <p class="hunt-q">这一年的“多余的人”，是谁？</p>
+            <p class="hunt-note">点击你认为的“死者”。选错，现象仍在继续。</p>
+
+            <div class="suspects" id="suspects">
+              <button class="suspect" data-correct="0">见崎鸣</button>
+              <button class="suspect" data-correct="0">千曳辰治</button>
+              <button class="suspect" data-correct="1">怜子</button>
+              <button class="suspect" data-correct="0">赤泽泉美</button>
+              <button class="suspect" data-correct="0">勅使河原直哉</button>
+              <button class="suspect" data-correct="0">樱木由加利</button>
+              <button class="suspect" data-correct="0">望月优矢</button>
+              <button class="suspect" data-correct="0">久保寺绍二</button>
+            </div>
+
+            <div class="hunt-foot">
+              <p class="hunt-status" id="huntStatus" aria-live="polite">尚未选择。</p>
+              <button class="link-btn" id="hintBtn">需要一点提示？</button>
+            </div>
+          </div>
+
+          <div class="truth" id="truth">
+            <p class="truth-k">ANSWER</p>
+            <h3>那一年的“死者”，是<strong>三神怜子</strong>。</h3>
+            <p>三年三组的副班主任——同时，也是恒一的阿姨，那个每天在家里对他说“你回来了”的『怜子』。</p>
+            <p>她早已不在这个人世，却依旧站在讲台上点名、改作业、替学生操心。而她的死，被所有人的记忆温柔地抹平了：没人记得她出过事，连她自己也不知道。</p>
+            <p>只有戴着人偶义眼的见崎鸣，从一开始就看得见她究竟是什么。</p>
+            <p>停止现象的方法只有一个——<strong>让死者回归死亡</strong>。班级集训的那一夜，恒一握起刀，亲手结束了自己最亲近的人。</p>
+            <p class="sig">現象は、止んだ。</p>
+            <p style="margin:16px 0 0"><a href="#roll" style="color:#ff6b79;border-bottom:1px solid rgba(255,51,70,.5);font-size:13.5px;letter-spacing:.1em">↓ 去出席簿，把他们一个一个念出来</a></p>
+          </div>
+        </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= ROLL CALL ================= -->
+  <section id="roll" class="rule">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <p class="sec-no">05 — ROLL CALL</p>
+        <h2>点名<span class="h2-en">THOSE WHO DID NOT COME BACK</span></h2>
+        <p class="sec-lede">1998 年，从 4 月到 8 月，三年三组的出席簿被划掉了 21 行。按下「点名」，把他们一个一个念出来。</p>
+      </div>
+
+      <div class="ledger reveal" id="ledger">
+        <div class="ledger-top">
+          <span>夜見山北中学校</span>
+          <span class="lg-title">三年三組 出席簿</span>
+          <span>1998</span>
+        </div>
+
+        <p class="ledger-intro" id="ledgerIntro">
+          <b>21<i>ROWS</i></b>
+          4 月到 8 月，二十一行记录。<br>按下「点名」，从四月开始——别中途停下。
+        </p>
+
+        <ol class="dlist" id="dlist" aria-live="polite"></ol>
+
+        <div class="ledger-foot">
+          <p class="call-status" id="callStatus">尚未点名 · 出席簿上还是 21 行</p>
+          <button class="btn btn-primary" id="callBtn">点名</button>
+        </div>
+      </div>
+
+      <p class="ledger-note">以 TV 动画为准；小说、漫画与真人电影里的人名、死因与先后各有出入。本节含全篇剧透。</p>
+    </div>
+  </section>
+
+  <!-- ================= QUOTES ================= -->
+  <section id="quotes" class="rule">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <p class="sec-no">06 — EXCERPTS</p>
+        <h2>几句留下来的话<span class="h2-en">FOUR LINES TO REMEMBER</span></h2>
+        <p class="sec-lede">来自官方简介与原作设定。</p>
+      </div>
+
+      <div class="quotes">
+        <figure class="quote reveal">
+          <blockquote><span class="q-jp">その学校のそのクラスには、誰にも話してはならない“秘密”がある<span class="nb">――</span></span><span class="q-cn">那所学校的那间教室里，有一个谁都不能说的“秘密”。</span></blockquote>
+          <cite>TV 动画 官方简介</cite>
+        </figure>
+        <figure class="quote reveal">
+          <blockquote>这间教室里，有一个不存在的人。</blockquote>
+          <cite>1998 年，三年三组</cite>
+        </figure>
+        <figure class="quote reveal">
+          <blockquote>“灾厄”不是每年都发生。发生的那一年，被称为『有事的一年』。</blockquote>
+          <cite>原作设定</cite>
+        </figure>
+        <figure class="quote reveal">
+          <blockquote>让死者回归死亡。</blockquote>
+          <cite>停止现象的唯一方法</cite>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= WORKS ================= -->
+  <section id="works" class="rule">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <p class="sec-no">07 — WORKS</p>
+        <h2>作品与年表<span class="h2-en">FROM NOVEL TO SCREEN</span></h2>
+        <p class="sec-lede">绫辻行人 2006 年起在《野性时代》连载，2009 年成书，此后被改编成漫画、动画与真人电影。</p>
+      </div>
+
+      <div class="works-grid">
+        <ol class="tl reveal">
+          <li>
+            <time>1972</time>
+            <b>三年三组，一个学生死了</b>
+            <p>人气学生夜见山岬意外身亡。全班假装他仍活着，毕业照上出现了本该死去的他。</p>
+          </li>
+          <li>
+            <time>1973 —</time>
+            <b>“灾厄”开始</b>
+            <p>三年三组成为离死亡最近的教室。每年都可能混进一个“死者”。</p>
+          </li>
+          <li>
+            <time>1998 · 春</time>
+            <b>榊原恒一转学而来</b>
+            <p>在医院的太平间走廊遇见见崎鸣。这一年，是“有事的一年”。</p>
+          </li>
+          <li>
+            <time>1998 · 夏</time>
+            <b>班级集训</b>
+            <p>真相与“死者”被揭穿。恒一手起刀落，现象停止。</p>
+          </li>
+          <li>
+            <time>2009 · 10</time>
+            <b>小说单行本出版</b>
+            <p>角川书店。简体中文版译名《替身》。</p>
+          </li>
+          <li>
+            <time>2012 · 1 — 3</time>
+            <b>TV 动画播出，全 12 话</b>
+            <p>P.A.WORKS 制作，水岛努监督，角色原案伊东杂音。</p>
+          </li>
+          <li>
+            <time>2012 · 8 · 4</time>
+            <b>真人电影上映</b>
+            <p>古泽健监督，桥本爱、山崎贤人主演。</p>
+          </li>
+        </ol>
+
+        <div class="reveal">
+          <dl class="media">
+            <div class="media-row">
+              <dt>小说</dt>
+              <dd>《Another》 绫辻行人<small>《野性时代》2006.8—2009.5 连载 · 2009 年 10 月角川书店出版</small></dd>
+            </div>
+            <div class="media-row">
+              <dt>漫画</dt>
+              <dd>清原纮 作画<small>《YOUNG ACE》2010 年 5 月号起连载</small></dd>
+            </div>
+            <div class="media-row">
+              <dt>TV 动画</dt>
+              <dd>全 12 话<small>2012.1.10—3.27 · 监督 水岛努 · 系列构成 桧垣亮 · 角色设计 石井百合子 · 音乐 大谷幸 · P.A.WORKS</small></dd>
+            </div>
+            <div class="media-row">
+              <dt>OVA</dt>
+              <dd>第 0 话《The Other -因果-》<small>2012 年 5 月，随漫画第 0 卷发售 · 以藤冈未咲为主角</small></dd>
+            </div>
+            <div class="media-row">
+              <dt>真人电影</dt>
+              <dd>《Another アナザー》<small>2012.8.4 上映 · 监督 古泽健 · 桥本爱 / 山崎贤人</small></dd>
+            </div>
+          </dl>
+          <p class="staffline">
+            主要声优：见崎鸣 — 高森奈津美 / 榊原恒一 — 阿部敦 / 赤泽泉美 — 米泽円 / 勅使河原直哉 — 前野智昭 / 樱木由加利 — 野中蓝 / 望月优矢 — 山本和臣 / 千曳辰治 — 平田广明
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p class="foot-jp">この教室には、いない人がいる。</p>
+    <div class="foot-row">
+      <p style="margin:0">粉丝向作品介绍页 · 资料整理自公开资料<br>Another © 绫辻行人・角川书店／「Another」制作委员会</p>
+      <p style="margin:0"><a href="#top" class="to-top">↑ 回到教室门口</a></p>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function () {
+  'use strict';
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* ---------- topbar ---------- */
+  var bar = document.getElementById('topbar');
+  function onScroll() {
+    if (window.scrollY > 48) bar.classList.add('show');
+    else bar.classList.remove('show');
+  }
+  onScroll();
+  window.addEventListener('scroll', onScroll, { passive: true });
+
+  /* ---------- reveal on scroll ---------- */
+  var revealEls = document.querySelectorAll('.reveal');
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (en.isIntersecting) {
+          en.target.classList.add('in');
+          io.unobserve(en.target);
+        }
+      });
+    }, { threshold: 0.12, rootMargin: '0px 0px -6% 0px' });
+    revealEls.forEach(function (el, i) {
+      el.style.transitionDelay = (i % 4) * 70 + 'ms';
+      io.observe(el);
+    });
+  } else {
+    revealEls.forEach(function (el) { el.classList.add('in'); });
+  }
+
+  /* ---------- graduation photo ---------- */
+  var grid = document.getElementById('photoGrid');
+  if (grid) {
+    var GHOST = 22;
+    var cells = 30;
+    for (var i = 0; i < cells; i++) {
+      var fig = document.createElement('div');
+      fig.className = 'fig' + (i === GHOST ? ' ghost' : '');
+      fig.innerHTML = '<span class="head"></span><span class="body"></span><span class="ring"></span>';
+      grid.appendChild(fig);
+    }
+  }
+
+  /* ---------- eye tracking ---------- */
+  var svg = document.getElementById('eyeSvg');
+  var iris = document.getElementById('iris');
+  if (svg && iris) {
+    var target = { x: 0, y: 0 }, cur = { x: 0, y: 0 };
+    var MAX = 24;
+    function updateTarget(e) {
+      var r = svg.getBoundingClientRect();
+      var cx = r.left + r.width / 2, cy = r.top + r.height / 2;
+      var dx = e.clientX - cx, dy = e.clientY - cy;
+      var d = Math.sqrt(dx * dx + dy * dy) || 1;
+      var k = Math.min(d, 420) / 420;
+      target.x = (dx / d) * MAX * k;
+      target.y = (dy / d) * MAX * k;
+    }
+    window.addEventListener('pointermove', updateTarget, { passive: true });
+    window.addEventListener('pointerleave', function () { target.x = 0; target.y = 0; });
+
+    (function loop() {
+      cur.x += (target.x - cur.x) * 0.09;
+      cur.y += (target.y - cur.y) * 0.09;
+      iris.setAttribute('transform', 'translate(' + cur.x.toFixed(2) + ' ' + cur.y.toFixed(2) + ')');
+      requestAnimationFrame(loop);
+    })();
+  }
+
+  /* ---------- iris fibres (doll eye texture) ---------- */
+  var fibers = document.getElementById('irisFibers');
+  if (fibers) {
+    var NS = 'http://www.w3.org/2000/svg';
+    var frag = document.createDocumentFragment();
+    for (var fi = 0; fi < 108; fi++) {
+      var ang = (fi / 108) * Math.PI * 2;
+      var r0 = 34 + (fi % 4) * 5;
+      var r1 = 67;
+      var ln = document.createElementNS(NS, 'line');
+      ln.setAttribute('x1', (200 + Math.cos(ang) * r0).toFixed(1));
+      ln.setAttribute('y1', (200 + Math.sin(ang) * r0).toFixed(1));
+      ln.setAttribute('x2', (200 + Math.cos(ang) * r1).toFixed(1));
+      ln.setAttribute('y2', (200 + Math.sin(ang) * r1).toFixed(1));
+      ln.setAttribute('stroke', 'rgba(255,220,220,' + (0.05 + (fi % 5) * 0.035).toFixed(3) + ')');
+      ln.setAttribute('stroke-width', '1.1');
+      frag.appendChild(ln);
+    }
+    fibers.appendChild(frag);
+  }
+
+  /* ---------- dust ---------- */
+  var canvas = document.getElementById('dust');
+  if (canvas && canvas.getContext && !reduce) {
+    var ctx = canvas.getContext('2d');
+    var dpr = Math.min(window.devicePixelRatio || 1, 2);
+    var W = 0, H = 0, parts = [];
+    function resize() {
+      W = window.innerWidth; H = window.innerHeight;
+      canvas.width = W * dpr; canvas.height = H * dpr;
+      canvas.style.width = W + 'px'; canvas.style.height = H + 'px';
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      var n = Math.round(Math.min(70, W / 18));
+      parts = [];
+      for (var i = 0; i < n; i++) {
+        parts.push({
+          x: Math.random() * W,
+          y: Math.random() * H,
+          r: Math.random() * 1.6 + 0.4,
+          vy: Math.random() * 0.22 + 0.05,
+          vx: (Math.random() - 0.5) * 0.14,
+          a: Math.random() * 0.35 + 0.06,
+          p: Math.random() * Math.PI * 2,
+          red: Math.random() < 0.35
+        });
+      }
+    }
+    resize();
+    window.addEventListener('resize', resize);
+
+    (function draw() {
+      ctx.clearRect(0, 0, W, H);
+      for (var i = 0; i < parts.length; i++) {
+        var p = parts[i];
+        p.y -= p.vy;
+        p.p += 0.008;
+        p.x += p.vx + Math.sin(p.p) * 0.25;
+        if (p.y < -10) { p.y = H + 10; p.x = Math.random() * W; }
+        if (p.x < -10) p.x = W + 10;
+        if (p.x > W + 10) p.x = -10;
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+        ctx.fillStyle = p.red
+          ? 'rgba(200,40,55,' + p.a.toFixed(3) + ')'
+          : 'rgba(190,196,206,' + (p.a * 0.55).toFixed(3) + ')';
+        ctx.fill();
+      }
+      requestAnimationFrame(draw);
+    })();
+  }
+
+  /* ---------- spoiler gate ---------- */
+  var dead = document.getElementById('dead');
+  var gate = document.getElementById('gate');
+  var gateBtn = document.getElementById('gateBtn');
+
+  function openGate() {
+    if (!dead || dead.classList.contains('open')) return;
+    dead.classList.add('open');
+    if (gate) gate.setAttribute('aria-hidden', 'true');
+    var body = document.getElementById('deadBody');
+    if (body) body.removeAttribute('inert');
+    var hunt = dead.querySelector('.hunt');
+    if (hunt && hunt.scrollIntoView) {
+      setTimeout(function () {
+        hunt.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'center' });
+      }, 240);
+    }
+  }
+  if (gateBtn) gateBtn.addEventListener('click', openGate);
+  if (gate) {
+    gate.addEventListener('click', function (e) {
+      if (e.target === gate) openGate();
+    });
+  }
+
+  var heroSpoiler = document.getElementById('heroSpoiler');
+  if (heroSpoiler) {
+    heroSpoiler.addEventListener('click', function () {
+      dead.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
+      setTimeout(openGate, reduce ? 0 : 620);
+    });
+  }
+
+  /* ---------- suspect game ---------- */
+  var suspects = Array.prototype.slice.call(document.querySelectorAll('.suspect'));
+  var status = document.getElementById('huntStatus');
+  var flash = document.getElementById('flash');
+  var chip = document.getElementById('chip');
+  function setChip(text, off) {
+    if (!chip) return;
+    chip.innerHTML = '<i></i>' + text;
+    chip.classList.toggle('off', !!off);
+  }
+  var solved = false;
+  var tries = 0;
+
+  var wrongLines = [
+    '不是。现象仍在继续。',
+    '不是。教室里的桌椅，又少了一张。',
+    '不是。你听见楼上有什么东西掉下来了吗？',
+    '不是。名册上的名字，还是多着一个。',
+    '不是。她／他还在看着你。',
+    '不是。再想想，谁从来没有坐在课桌后面。'
+  ];
+
+  function doFlash() {
+    if (!flash || reduce) return;
+    flash.classList.remove('on');
+    void flash.offsetWidth;
+    flash.classList.add('on');
+  }
+
+  function solve(btn) {
+    solved = true;
+    btn.classList.add('right');
+    btn.disabled = true;
+    suspects.forEach(function (b) { b.disabled = true; });
+    dead.classList.add('solved');
+    doFlash();
+    if (status) {
+      status.textContent = '『让死者回归死亡』——现象，停止。';
+      status.classList.remove('bad');
+    }
+    setChip('現象 · 停止', true);
+    if (hintBtn) hintBtn.style.display = 'none';
+    var truth = document.getElementById('truth');
+    if (truth && truth.scrollIntoView) {
+      setTimeout(function () {
+        truth.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'center' });
+      }, 420);
+    }
+  }
+
+  suspects.forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      if (solved || btn.disabled) return;
+      if (btn.dataset.correct === '1') {
+        solve(btn);
+        return;
+      }
+      tries++;
+      btn.classList.add('wrong');
+      btn.disabled = true;
+      doFlash();
+      if (status) {
+        status.textContent = wrongLines[Math.min(tries - 1, wrongLines.length - 1)] + '（已猜 ' + tries + ' 次）';
+        status.classList.add('bad');
+      }
+    });
+  });
+
+  var hintBtn = document.getElementById('hintBtn');
+  if (hintBtn) {
+    hintBtn.addEventListener('click', function () {
+      if (solved) return;
+      if (status) {
+        status.textContent = '提示：她从来不坐在课桌后面，却每天都在你身边。';
+        status.classList.remove('bad');
+      }
+    });
+  }
+
+  /* ---------- roll call: 点名 ---------- */
+  var DEATHS = [
+    { m: '4月', tag: '四月の死者', name: '藤冈未咲', kana: 'ふじおか みさき',
+      cause: '见崎鸣的双子姐妹。在东京动过手术，转回夜见山的医院，病情却突然急转直下。' },
+    { m: '5月', name: '樱木由加利', kana: 'さくらぎ ゆかり',
+      cause: '班长。在楼梯上踏空，手里那把伞的伞尖，刺进了她的喉咙。' },
+    { m: '5月', name: '樱木三枝子', kana: 'さくらぎ みえこ',
+      cause: '由加利的母亲。同一天，死于车祸。' },
+    { m: '6月', name: '水野早苗', kana: 'みずの さなえ',
+      cause: '医院的护士，水野猛的姐姐。电梯的缆绳断了，从高处坠落。' },
+    { m: '6月', name: '高林郁夫', kana: 'たかばやし いくお',
+      cause: '先天性心脏病。正要开口说出真相时，倒了下去。' },
+    { m: '7月', name: '久保寺绍二', kana: 'くぼでら しょうじ',
+      cause: '三年三组的班主任。先杀死了卧床多年的母亲，然后当着全班的面，把刀刺向自己。' },
+    { m: '7月', name: '久保寺的母亲', kana: 'くぼでら の はは',
+      cause: '长年卧床。被自己的儿子，用枕头夺去了呼吸。' },
+    { m: '7月', name: '中尾顺太', kana: 'なかお じゅんた',
+      cause: '出门前从自家楼梯摔下，撞到了头。在海边捡球时，他就那样倒了下去。' },
+    { m: '7月', name: '绫野彩与双亲', kana: 'あやの あや',
+      cause: '想逃出夜见山。搬家途中，落石砸穿了挡风玻璃，一家三口坠下山崖。' },
+    { m: '7月', name: '小椋敦志', kana: 'おぐら あつし',
+      cause: '小椋由美的哥哥。一直待在家里，被一辆冲进院子的工程车撞倒。' },
+    { m: '8月', name: '沼田谦作', kana: 'ぬまた けんさく',
+      cause: '合宿所的管理人，高林郁夫的外公。被妻子用一把金属餐签，刺死在厨房。' },
+    { m: '8月', name: '小椋由美', kana: 'おぐら ゆみ',
+      cause: '认定了见崎鸣是“死者”。追到窗边，脚下一滑，从二楼摔了下去。' },
+    { m: '8月', name: '王子诚', kana: 'おうじ まこと',
+      cause: '他推开了食堂的门——爆燃的火焰，正等在门的另一边。' },
+    { m: '8月', name: '川堀健藏', kana: 'かわほり けんぞう',
+      cause: '往外逃的时候，一根柱子倒了下来。' },
+    { m: '8月', name: '杉浦多佳子', kana: 'すぎうら たかこ',
+      cause: '追着鸣跑进黑暗里。散落的电线绕住了她的脖子。' },
+    { m: '8月', name: '松井亚纪', kana: 'まつい あき',
+      cause: '正在逃命，被追来的风见刺中。' },
+    { m: '8月', name: '金木杏子', kana: 'かねき きょうこ',
+      cause: '在逃跑的路上，被风见刺穿了背。' },
+    { m: '8月', name: '风见智彦', kana: 'かざみ ともひこ',
+      cause: '被赤泽用铁棒击中了后脑。' },
+    { m: '8月', name: '赤泽泉美', kana: 'あかざわ いずみ',
+      cause: '雷劈碎了窗。玻璃碎片在那一瞬间，扎进了她全身。' },
+    { m: '8月', name: '沼田峰子', kana: 'ぬまた みねこ',
+      cause: '高林郁夫的外婆。杀死那么多人之后，被制伏，气绝。' },
+    { m: '8月', final: true, name: '三神怜子', kana: 'みかみ れいこ',
+      cause: '三年三组的副班主任，恒一的阿姨。一年半前她已经死过一次；这一次，是恒一亲手把她送了回去。' }
+  ];
+
+  var dlist = document.getElementById('dlist');
+  var ledger = document.getElementById('ledger');
+  var ledgerIntro = document.getElementById('ledgerIntro');
+  var callBtn = document.getElementById('callBtn');
+  var callStatus = document.getElementById('callStatus');
+
+  if (dlist) {
+    var frag = document.createDocumentFragment();
+    var curMonth = null;
+    DEATHS.forEach(function (d) {
+      if (d.m !== curMonth) {
+        curMonth = d.m;
+        var mon = document.createElement('li');
+        mon.className = 'dmon is-hidden';
+        mon.innerHTML = '<b>' + d.m + '</b>' + (d.tag ? '<span>' + d.tag + '</span>' : '');
+        frag.appendChild(mon);
+      }
+      var li = document.createElement('li');
+      li.className = 'drow is-hidden' + (d.final ? ' final' : '');
+      li.innerHTML =
+        '<div class="drow-main">' +
+          '<span class="drow-name">' + d.name + '<em>' + d.kana + '</em>' +
+            (d.final ? '<span class="drow-tag only-eye">今年の死者</span>' : '') +
+          '</span>' +
+          '<span class="drow-cause">' + d.cause + '</span>' +
+        '</div>' +
+        '<span class="stamp" aria-hidden="true">' + (d.final ? '終' : '欠') + '</span>';
+      frag.appendChild(li);
+    });
+    dlist.appendChild(frag);
+  }
+
+  var totalRows = dlist ? dlist.querySelectorAll('.drow').length : 0;
+
+  function rollOnce() {
+    if (!dlist) return;
+    var next = dlist.querySelector('.is-hidden');
+    if (!next) return;
+    if (next.classList.contains('dmon')) {
+      next.classList.remove('is-hidden');
+      next.classList.add('in');
+      next = dlist.querySelector('.is-hidden');
+      if (!next) return;
+    }
+    next.classList.remove('is-hidden');
+    next.classList.add('in');
+
+    if (ledgerIntro) ledgerIntro.style.display = 'none';
+    if (ledger) {
+      ledger.classList.remove('shake');
+      void ledger.offsetWidth;
+      ledger.classList.add('shake');
+    }
+    doFlash();
+
+    var n = dlist.querySelectorAll('.drow:not(.is-hidden)').length;
+    if (callStatus) callStatus.textContent = '已点名 ' + n + ' / ' + totalRows;
+
+    if (next.scrollIntoView) {
+      next.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'nearest' });
+    }
+
+    if (n >= totalRows) {
+      if (callBtn) { callBtn.disabled = true; callBtn.textContent = '点名结束'; }
+      if (callStatus) {
+        callStatus.textContent = '8 月 9 日 —— 她回到了死亡里。現象は、止んだ。';
+        callStatus.classList.add('hot');
+      }
+      if (ledger) ledger.classList.add('done');
+      setChip('現象 · 停止', true);
+    }
+  }
+  if (callBtn) callBtn.addEventListener('click', rollOnce);
+
+  /* ---------- eye mode: 摘下眼罩 ---------- */
+  var eyeBtn = document.getElementById('eyeBtn');
+  if (eyeBtn) {
+    eyeBtn.addEventListener('click', function () {
+      var on = document.body.classList.toggle('eye');
+      eyeBtn.setAttribute('aria-pressed', on ? 'true' : 'false');
+      var label = eyeBtn.querySelector('.txt');
+      if (label) label.textContent = on ? '義眼 · 開' : '義眼';
+      doFlash();
+    });
+  }
+})();
+</script>
+</body>
+</html>
